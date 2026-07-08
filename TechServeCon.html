@@ -1,0 +1,3427 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechServeCon CRM Platform v2.0</title>
+  <style>
+    :root {
+      --navy: #071a30;
+      --navy2: #0b213a;
+      --blue: #2563eb;
+      --blue2: #1d5fe8;
+      --cyan: #06b6d4;
+      --cyan-soft: #cffafe;
+      --bg: #f4f6f8;
+      --card: #fff;
+      --text: #071426;
+      --muted: #64748b;
+      --muted2: #94a3b8;
+      --line: #e5e7eb;
+      --soft: #f1f5f9;
+      --green: #10b981;
+      --red: #ef4444;
+      --red-berry: #e11d48;
+      --orange: #f59e0b;
+      --purple: #8b5cf6;
+      --purple-text: #7c3aed;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box
+    }
+
+    html,
+    body {
+      margin: 0;
+      min-height: 100%;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      font-size: 16px
+    }
+
+    body {
+      min-width: 0;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      background: none
+    }
+
+    .hidden {
+      display: none !important
+    }
+
+    .muted {
+      color: var(--muted)
+    }
+
+    .blue {
+      color: var(--blue)
+    }
+
+    .green {
+      color: var(--green)
+    }
+
+    .red {
+      color: var(--red)
+    }
+
+    .orange {
+      color: var(--orange)
+    }
+
+    .icon {
+      width: 20px;
+      height: 20px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      flex: none
+    }
+
+    .icon.sm {
+      width: 16px;
+      height: 16px
+    }
+
+    .icon.lg {
+      width: 28px;
+      height: 28px
+    }
+
+    /* LOGIN */
+    .login-page {
+      min-height: 100vh;
+      background: radial-gradient(circle at 5% 8%, rgba(37, 99, 235, .14) 0 170px, transparent 171px), radial-gradient(circle at 95% 92%, rgba(37, 99, 235, .12) 0 210px, transparent 211px), linear-gradient(180deg, #081d35 0%, #071a30 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px
+    }
+
+    .login-brand {
+      text-align: center;
+      margin-bottom: 34px;
+      color: #fff
+    }
+
+    .login-brand h1 {
+      letter-spacing: 4px;
+      margin: 0 0 8px;
+      font-size: 25px
+    }
+
+    .login-brand p {
+      margin: 0;
+      color: #8796a8;
+      font-size: 17px
+    }
+
+    .login-card {
+      width: 520px;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: 0 22px 60px rgba(0, 0, 0, .22);
+      overflow: hidden
+    }
+
+    .login-tabs {
+      height: 82px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .login-tab {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      color: #9aa4b2;
+      font-weight: 700;
+      border-bottom: 3px solid transparent
+    }
+
+    .login-tab.active {
+      background: #eef4ff;
+      color: var(--blue);
+      border-bottom-color: var(--blue)
+    }
+
+    .login-form {
+      padding: 34px 38px
+    }
+
+    .section-label {
+      font-size: 13px;
+      font-weight: 800;
+      color: #98a2b3;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 22px
+    }
+
+    .field {
+      margin-bottom: 18px
+    }
+
+    .field label {
+      display: block;
+      font-weight: 750;
+      margin-bottom: 9px
+    }
+
+    .input {
+      width: 100%;
+      height: 46px;
+      border: 0;
+      border-radius: 10px;
+      background: #f0f0f2;
+      padding: 0 16px;
+      font-size: 16px;
+      color: #667085
+    }
+
+    .input.white {
+      background: #fff;
+      border: 1px solid var(--line)
+    }
+
+    .password-wrap {
+      position: relative
+    }
+
+    .password-wrap .icon {
+      position: absolute;
+      right: 14px;
+      top: 13px;
+      color: #9aa4b2
+    }
+
+    .login-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin: 6px 0 22px;
+      color: #475569
+    }
+
+    .check {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .fake-check {
+      width: 18px;
+      height: 18px;
+      border-radius: 5px;
+      background: #f3f4f6;
+      border: 1px solid #d7dce3
+    }
+
+    .link {
+      color: #075fec;
+      font-weight: 750;
+      text-decoration: underline
+    }
+
+    .queue-card {
+      display: block;
+      width: 100%;
+      text-align: left;
+      padding: 18px 24px;
+      border-top: 1px solid #edf0f4;
+      transition: 0.2s;
+    }
+
+    .queue-card:hover {
+      background: #f8fafc;
+    }
+
+    .queue-top {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .queue-card h3 {
+      margin: 0 0 4px;
+      font-size: 16px;
+      color: var(--text);
+    }
+
+    .queue-card p {
+      margin: 0 0 12px;
+      font-size: 14px;
+      color: #64748b;
+    }
+
+    .btn-primary {
+      height: 52px;
+      border-radius: 10px;
+      background: var(--blue);
+      color: #fff;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      box-shadow: 0 12px 24px rgba(37, 99, 235, .16);
+      padding: 0 22px
+    }
+
+    .btn-primary:hover {
+      background: #1e55d5
+    }
+
+    .login-card .btn-primary {
+      width: 100%
+    }
+
+    .divider {
+      height: 1px;
+      background: #eef0f3;
+      margin: 20px 0 14px
+    }
+
+    .register {
+      text-align: center;
+      color: #64748b;
+      font-size: 17px
+    }
+
+    .copyright {
+      margin-top: 28px;
+      color: #526173
+    }
+
+    /* UPDATED LOGO PADDING & FIT */
+    .login-logo-img {
+      width: 68px;
+      height: 68px;
+      display: block;
+      margin: 0 auto 18px;
+      border-radius: 18px;
+      background: #fff;
+      padding: 10px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, .18);
+      object-fit: contain;
+    }
+
+    .side-brand.logo-full {
+      height: 104px;
+      justify-content: flex-start;
+      padding: 24px 32px;
+      gap: 14px
+    }
+
+    .side-brand.logo-full img {
+      width: 50px;
+      height: 50px;
+      display: block;
+      border-radius: 15px;
+      background: #fff;
+      padding: 7px;
+      box-shadow: none;
+      object-fit: contain;
+      flex: none
+    }
+
+    .side-brand.logo-full h2 {
+      margin: 0;
+      font-size: 17px;
+      letter-spacing: 2px
+    }
+
+    .side-brand.logo-full p {
+      margin: 3px 0 0;
+      color: #8997a8;
+      font-size: 12px
+    }
+
+    .sidebar.tech-role .nav-btn.admin-only {
+      display: none !important
+    }
+
+    /* APP LAYOUT */
+    .app {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      min-height: 100vh;
+      background: var(--bg)
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background: var(--navy);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid rgba(255, 255, 255, .08)
+    }
+
+    .side-brand {
+      height: 104px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 24px 32px;
+      border-bottom: 1px solid rgba(255, 255, 255, .08)
+    }
+
+    .side-brand h2 {
+      margin: 0;
+      font-size: 17px;
+      letter-spacing: 2px
+    }
+
+    .side-brand p {
+      margin: 3px 0 0;
+      color: #8997a8;
+      font-size: 12px
+    }
+
+    .menu {
+      padding: 28px 24px;
+      flex: 1
+    }
+
+    .menu-title {
+      font-size: 12px;
+      letter-spacing: 2px;
+      color: #6f7d90;
+      font-weight: 850;
+      margin: 0 0 18px 8px
+    }
+
+    .nav-btn {
+      width: 100%;
+      height: 50px;
+      border-radius: 12px;
+      color: #a7b3c3;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding: 0 16px;
+      margin: 6px 0;
+      font-weight: 750;
+      font-size: 16px;
+      text-align: left
+    }
+
+    .nav-btn.active {
+      background: var(--blue);
+      color: #fff
+    }
+
+    .nav-btn.disabled {
+      opacity: .34;
+      cursor: not-allowed
+    }
+
+    .nav-btn:not(.active):not(.disabled):hover {
+      background: rgba(255, 255, 255, .06);
+      color: #fff
+    }
+
+    .badge {
+      margin-left: auto;
+      min-width: 27px;
+      height: 22px;
+      border-radius: 999px;
+      background: var(--blue);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 850;
+      padding: 0 8px
+    }
+
+    .profile {
+      height: 128px;
+      border-top: 1px solid rgba(255, 255, 255, .08);
+      padding: 20px 30px
+    }
+
+    .profile-row {
+      display: flex;
+      gap: 13px;
+      align-items: center
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 850
+    }
+
+    .profile b {
+      display: block
+    }
+
+    .profile small {
+      color: #7f8da0
+    }
+
+    .signout {
+      margin-top: 18px;
+      color: #9aa7b9;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 750
+    }
+
+    .signout:hover {
+      color: #fff
+    }
+
+    .main {
+      padding: 28px 40px 48px;
+      min-width: 0
+    }
+
+    .page {
+      max-width: 1220px;
+      margin: 0 auto
+    }
+
+    .top-line {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 28px
+    }
+
+    .title h1 {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.1;
+      letter-spacing: -.02em
+    }
+
+    .title p {
+      margin: 8px 0 0;
+      color: #5d697a;
+      font-size: 17px
+    }
+
+    .live {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #475569;
+      margin-top: 10px
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+      display: inline-block
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px
+    }
+
+    .btn {
+      height: 42px;
+      border-radius: 10px;
+      padding: 0 16px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, .03)
+    }
+
+    .btn.blue-btn {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: white;
+      box-shadow: 0 10px 22px rgba(37, 99, 235, .2)
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 2px 7px rgba(15, 23, 42, .08);
+      overflow: hidden
+    }
+
+    .card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 24px;
+      border-bottom: 1px solid #edf0f4;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 19px
+    }
+
+    .card-sub {
+      color: #8b95a5;
+      margin-top: 4px
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 28px
+    }
+
+    .stat {
+      height: 96px;
+      padding: 18px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between
+    }
+
+    .stat-label {
+      font-size: 13px;
+      letter-spacing: .7px;
+      color: #64748b;
+      font-weight: 850;
+      text-transform: uppercase
+    }
+
+    .stat-val {
+      font-size: 26px;
+      font-weight: 900;
+      margin-top: 6px
+    }
+
+    .stat-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center
+    }
+
+    .stat-icon.blue-soft {
+      background: #eef4ff;
+      color: var(--blue)
+    }
+
+    .stat-icon.orange-soft {
+      background: #fff7e7;
+      color: var(--orange)
+    }
+
+    .stat-icon.green-soft {
+      background: #eafaf2;
+      color: var(--green)
+    }
+
+    .stat-icon.purple-soft {
+      background: #f4efff;
+      color: var(--purple)
+    }
+
+    .grid2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 28px
+    }
+
+    .form-body {
+      padding: 24px
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px 18px
+    }
+
+    .span2 {
+      grid-column: 1/-1
+    }
+
+    .label {
+      display: block;
+      font-size: 13px;
+      font-weight: 850;
+      color: #334155;
+      text-transform: uppercase;
+      letter-spacing: .4px;
+      margin-bottom: 8px
+    }
+
+    .textarea {
+      min-height: 90px;
+      padding: 14px 16px
+    }
+
+    .info-box {
+      height: 54px;
+      border: 1px solid #bcd5ff;
+      background: #f7faff;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      color: #075fec;
+      font-weight: 750
+    }
+
+    .billing {
+      padding: 24px
+    }
+
+    .fee {
+      border: 1px solid #f7c044;
+      background: #fff9e8;
+      border-radius: 14px;
+      padding: 17px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: #874800
+    }
+
+    .fee b {
+      font-size: 18px
+    }
+
+    .toggle-box {
+      border: 1px solid #bdd4ff;
+      background: #f6f9ff;
+      border-radius: 14px;
+      padding: 17px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      width: 100%;
+      text-align: left;
+    }
+
+    .toggle {
+      width: 42px;
+      height: 22px;
+      border-radius: 99px;
+      background: #c9ced6;
+      position: relative
+    }
+
+    .toggle:before {
+      content: "";
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
+      position: absolute;
+      left: 2px;
+      top: 2px;
+      transition: .2s
+    }
+
+    .toggle.on {
+      background: var(--blue)
+    }
+
+    .toggle.on:before {
+      left: 22px
+    }
+
+    .credit {
+      margin-top: 14px;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      border-radius: 10px;
+      height: 42px;
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 14px;
+      color: #059669;
+      font-weight: 800;
+    }
+
+    .toggle-box.approved .credit {
+      display: flex
+    }
+
+    .bill {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      margin: 18px 0
+    }
+
+    .bill-head {
+      height: 38px;
+      background: var(--navy);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      padding: 0 18px;
+      font-weight: 850;
+      letter-spacing: .5px
+    }
+
+    .bill-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--line)
+    }
+
+    .bill-row.total {
+      font-weight: 900;
+      font-size: 19px;
+      border-bottom: 0
+    }
+
+    .recent {
+      margin-top: 18px
+    }
+
+    .recent-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 24px;
+      border-top: 1px solid #f0f2f5
+    }
+
+    .ticket-mini {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: #eef4ff;
+      color: #075fec;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 850
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-weight: 800;
+      font-size: 13px;
+      background: #eef4ff;
+      color: #075fec
+    }
+
+    .pill.green {
+      background: #e8f8ef;
+      color: #009a53
+    }
+
+    .pill.red {
+      background: #fff1f1;
+      color: #dc2626
+    }
+
+    .pill.orange {
+      background: #fff6df;
+      color: #d97706
+    }
+
+    .pill.purple {
+      background: var(--soft);
+      color: var(--purple-text);
+      background: #f3edff;
+    }
+
+    .pill.cyan {
+      background: var(--cyan-soft);
+      color: #0891b2;
+    }
+
+    .pill.red-berry {
+      background: #ffe4e6;
+      color: var(--red-berry);
+    }
+
+    .pill.gray {
+      background: #f1f5f9;
+      color: #64748b
+    }
+
+    /* TECH QUEUE */
+    .tech-grid {
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 20px
+    }
+
+    .queue-title {
+      font-size: 14px;
+      font-weight: 850;
+      color: #98a2b3;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin: 0 0 14px
+    }
+
+    .ticket-card {
+      background: white;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, .08);
+      cursor: pointer
+    }
+
+    .ticket-card.active {
+      border: 2px solid var(--blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, .13)
+    }
+
+    .ticket-top {
+      display: flex;
+      align-items: center;
+      gap: 10px
+    }
+
+    .code {
+      background: #eef4ff;
+      color: #075fec;
+      padding: 5px 9px;
+      border-radius: 6px;
+      font-weight: 900
+    }
+
+    .time {
+      margin-left: auto;
+      color: #8b97a8;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      gap: 4px
+    }
+
+    .ticket-card h3 {
+      margin: 20px 0 3px;
+      font-size: 19px
+    }
+
+    .ticket-card p {
+      margin: 0 0 10px;
+      color: #475569
+    }
+
+    .stage {
+      padding: 28px 32px;
+      margin-bottom: 20px
+    }
+
+    .stage h3 {
+      margin: 0 0 30px;
+      color: #98a2b3;
+      font-size: 17px;
+      letter-spacing: 1.5px
+    }
+
+    .tracker {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      position: relative;
+      text-align: center;
+      margin-bottom: 28px
+    }
+
+    .tracker:before {
+      content: "";
+      position: absolute;
+      top: 23px;
+      left: 7%;
+      right: 7%;
+      height: 3px;
+      background: #dfe4ea
+    }
+
+    .tracker-fill {
+      position: absolute;
+      top: 23px;
+      left: 7%;
+      height: 3px;
+      background: var(--blue);
+      z-index: 1
+    }
+
+    .step {
+      position: relative;
+      z-index: 2
+    }
+
+    .circle {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      margin: 0 auto 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff;
+      border: 3px solid #cbd5e1;
+      color: #98a2b3;
+      font-weight: 900
+    }
+
+    .step.done .circle,
+    .step.current .circle {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #fff
+    }
+
+    .step.current label {
+      color: var(--blue);
+      font-weight: 900
+    }
+
+    .step label {
+      display: block;
+      color: #8b97a8;
+      font-size: 14px;
+      line-height: 1.18
+    }
+
+    .advance {
+      height: 44px;
+      padding: 0 22px
+    }
+
+    .technical-log {
+      padding: 24px
+    }
+
+    .serial {
+      height: 70px;
+      border: 1px solid #d9e2ee;
+      background: #f1f6fc;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      margin-bottom: 18px
+    }
+
+    .serial small {
+      color: #98a2b3;
+      font-weight: 850;
+      letter-spacing: 1px
+    }
+
+    .two-info {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 18px
+    }
+
+    .info-card {
+      height: 70px;
+      background: #f7f9fc;
+      border-radius: 10px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px
+    }
+
+    .logarea {
+      width: 100%;
+      height: 132px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 16px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      line-height: 1.45
+    }
+
+    .upsell {
+      margin-top: 20px
+    }
+
+    .component {
+      border: 1px solid #bae6fd;
+      background: #eefaff;
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-top: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .component:hover {
+      border-color: var(--blue);
+    }
+
+    .subtotal {
+      height: 54px;
+      background: var(--navy);
+      color: #fff;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px;
+      margin-top: 18px;
+      font-weight: 850
+    }
+
+    /* INVENTORY */
+    .inventory-table {
+      margin-top: 24px;
+      width: 100%;
+    }
+
+    .filters {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 18px 24px
+    }
+
+    .filter {
+      height: 36px;
+      border-radius: 10px;
+      background: #eef2f7;
+      color: #475569;
+      font-weight: 750;
+      padding: 0 16px
+    }
+
+    .filter.active {
+      background: var(--blue);
+      color: #fff
+    }
+
+    .filter-search {
+      margin-left: auto;
+      width: 280px;
+      height: 36px;
+      border-radius: 8px;
+      padding: 0 12px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse
+    }
+
+    .table th {
+      height: 50px;
+      text-align: left;
+      background: #f7f9fc;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-size: 12px;
+      padding: 0 24px
+    }
+
+    .table td {
+      height: 72px;
+      border-top: 1px solid #f0f2f5;
+      padding: 0 24px;
+      font-weight: 700
+    }
+
+    .table tr.low {
+      background: #fff3f3
+    }
+
+    .sku {
+      background: #f1f3f6;
+      color: #64748b;
+      font-family: ui-monospace, monospace;
+      font-size: 13px;
+      border-radius: 5px;
+      padding: 5px 7px
+    }
+
+    .table-foot {
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      color: #94a3b8;
+      border-top: 1px solid #f0f2f5
+    }
+
+    /* ANALYTICS */
+    .alert-banner {
+      height: 70px;
+      border: 1px solid #f7c044;
+      background: #fff9e8;
+      border-radius: 14px;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+      color: #c46b00
+    }
+
+    .analytics-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .warranty-table th,
+    .warranty-table td {
+      height: 78px
+    }
+
+    /* CUSTOM WIDTH FOR WARRANTY TABLE COLUMNS */
+    .warranty-table th:nth-child(1),
+    .warranty-table td:nth-child(1) {
+      width: 15%;
+    }
+
+    .warranty-table th:nth-child(4),
+    .warranty-table td:nth-child(4) {
+      width: 35%;
+    }
+
+    .green-row {
+      background: #ecfdf3
+    }
+
+    .progress {
+      width: 96px;
+      height: 8px;
+      background: #f0f2f4;
+      border-radius: 99px;
+      overflow: hidden
+    }
+
+    .progress span {
+      height: 100%;
+      display: block;
+      border-radius: 99px
+    }
+
+    .chart {
+      padding: 24px
+    }
+
+    .bars {
+      margin: 20px 0
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 140px 1fr;
+      align-items: center;
+      margin: 8px 0;
+      font-size: 12px;
+      color: #64748b
+    }
+
+    .bar-track {
+      height: 28px;
+      background: #f1f5f9;
+      position: relative
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 4px
+    }
+
+    .loss-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin: 18px 0;
+      color: #475569
+    }
+
+    .loss-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      display: inline-block;
+      margin-right: 10px
+    }
+
+    .action-note {
+      border: 1px solid #fecaca;
+      background: #fff1f1;
+      color: red;
+      border-radius: 14px;
+      padding: 14px 18px;
+      font-weight: 700;
+      margin-top: 18px
+    }
+
+    /* NOTIFICATION */
+    .notif-grid {
+      display: grid;
+      grid-template-columns: 1fr 550px;
+      gap: 22px;
+    }
+
+    #page-notifications.notif-grid.card {
+      height: 600px;
+    }
+
+    .notif-list {
+      height: 500 px;
+      overflow-y: auto;
+    }
+
+    .notif-item {
+      display: grid;
+      grid-template-columns: 42px 1fr auto 14px;
+      gap: 14px;
+      padding: 18px 22px;
+      border-top: 1px solid #f0f2f5;
+      align-items: start
+    }
+
+    .notif-item.low {
+      background: #fff3f3
+    }
+
+    .notif-item.client {
+      background: #eef4ff
+    }
+
+    .notif-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #f4f7fb
+    }
+
+    .notif-item h4 {
+      margin: 0 0 6px
+    }
+
+    .notif-item p {
+      margin: 0;
+      color: #475569;
+      font-size: 17px;
+      line-height: 1.4
+    }
+
+    .blue-dot {
+      width: 9px;
+      height: 9px;
+      background: var(--blue);
+      border-radius: 50%;
+      margin-top: 7px
+    }
+
+    .template {
+      height: 100px;
+      border-radius: 12px;
+      background: #f6f8fb;
+      margin: 10px 0;
+      padding: 0 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+    }
+
+    .template.active {
+      border: 1.5px solid var(--blue);
+      background: #eef4ff
+    }
+
+    .phone {
+      width: 320px;
+      height: 510px;
+      margin: 22px auto 0;
+      background: #17182b;
+      border-radius: 42px;
+      padding: 12px;
+      border: 8px solid #17182b;
+      box-shadow: 0 22px 45px rgba(0, 0, 0, .25)
+    }
+
+    .phone-screen {
+      height: 100%;
+      border-radius: 28px;
+      overflow: hidden;
+      background: #e8e2d6;
+      position: relative
+    }
+
+    .phone-top {
+      height: 118px;
+      background: #08705f;
+      color: #fff;
+      padding: 14px 18px
+    }
+
+    .phone-time {
+      font-weight: 900
+    }
+
+    .wa-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 24px
+    }
+
+    .wa-avatar {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: var(--blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900
+    }
+
+    .bubble {
+      background: #fff;
+      border-radius: 15px;
+      margin: 16px;
+      padding: 16px;
+      line-height: 1.45;
+      font-size: 13px;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .bubble small {
+      color: #075fec;
+      font-weight: 900
+    }
+
+    .phone-input {
+      position: absolute;
+      left: 12px;
+      right: 12px;
+      bottom: 10px;
+      height: 36px;
+      background: #fff;
+      border-radius: 999px;
+      color: #98a2b3;
+      padding: 9px 13px;
+      font-size: 12px
+    }
+
+    .wa-send {
+      position: absolute;
+      right: 12px;
+      bottom: 10px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: #22c55e;
+      color: #fff
+    }
+
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      background: #071a30;
+      color: #fff;
+      padding: 14px 18px;
+      border-radius: 12px;
+      box-shadow: 0 16px 30px rgba(0, 0, 0, .25);
+      font-weight: 750;
+      z-index: 99;
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+      transition: .25s
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0)
+    }
+
+    .help {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      background: #2b2b2b;
+      color: #fff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, .3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      z-index: 8
+    }
+
+    .login-tabs {
+      grid-template-columns: repeat(3, 1fr)
+    }
+
+    .login-card {
+      width: 560px
+    }
+
+    .stat {
+      min-height: 112px;
+      height: auto;
+      overflow: visible
+    }
+
+    .stat-val {
+      line-height: 1.15;
+      word-break: normal
+    }
+
+    .stat-label {
+      line-height: 1.25
+    }
+
+    .card.stat {
+      overflow: visible
+    }
+
+    /* Fixed Inventory Summary Grid Width */
+    #page-inventory .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      width: 100%;
+    }
+
+    .sidebar.customer-role .admin-only,
+    .sidebar.customer-role .staff-only {
+      display: none !important
+    }
+
+    .sidebar:not(.customer-role) .customer-only {
+      display: none !important
+    }
+
+    .customer-grid {
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 28px
+    }
+
+    .customer-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin: 22px 0 28px
+    }
+
+    .customer-card-list {
+      display: grid;
+      gap: 12px;
+      padding: 18px 24px
+    }
+
+    .order-row {
+      display: grid !important;
+      grid-template-columns: minmax(260px, 1fr) 220px 120px;
+      gap: 18px;
+      align-items: center;
+      border-top: 1px solid #edf0f4;
+      padding: 18px 24px
+    }
+
+    .order-row:first-child {
+      border-top: 0
+    }
+
+    .member-card {
+      background: linear-gradient(135deg, #0b213a, #2563eb);
+      color: #fff;
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 14px 36px rgba(37, 99, 235, .22)
+    }
+
+    .member-card .muted {
+      color: #dbeafe
+    }
+
+    .point-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 24px;
+      border-top: 1px solid #edf0f4
+    }
+
+    .point-card:first-child {
+      border-top: 0
+    }
+
+    .customer-form-card {
+      max-width: 760px
+    }
+
+    .customer-dashboard-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap
+    }
+
+    .mini-card {
+      background: #f8fafc;
+      border: 1px solid #eef2f7;
+      border-radius: 14px;
+      padding: 16px
+    }
+
+    .mini-card h4 {
+      margin: 0 0 6px
+    }
+
+    .progress-big {
+      height: 10px;
+      background: rgba(255, 255, 255, .28);
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 14px 0
+    }
+
+    .progress-big span {
+      display: block;
+      height: 100%;
+      background: #fff;
+      border-radius: 999px
+    }
+
+    .nav-btn.disabled-lock {
+      opacity: .45;
+      cursor: not-allowed
+    }
+
+    html,
+    body {
+      width: 100%;
+      min-height: 100%;
+      font-size: 15px;
+      min-width: 0 !important;
+    }
+
+    .app {
+      grid-template-columns: 300px minmax(0, 1fr) !important;
+      width: 100%;
+      max-width: 100vw;
+    }
+
+    .sidebar {
+      width: 300px;
+      min-width: 300px;
+    }
+
+    .main {
+      min-width: 0;
+      width: 100%;
+      max-width: calc(100vw - 300px);
+      padding: 34px 38px 48px !important;
+      overflow-x: hidden;
+    }
+
+    .page {
+      width: 100%;
+      max-width: 1180px !important;
+      margin: 0 auto !important;
+    }
+
+    .side-brand {
+      padding: 22px 26px !important;
+      height: 108px !important;
+      gap: 14px !important;
+    }
+
+    .menu {
+      padding: 28px 22px !important;
+    }
+
+    .nav-btn {
+      height: 48px !important;
+      font-size: 15px !important;
+      gap: 14px !important;
+      padding: 0 15px !important;
+    }
+
+    .profile {
+      height: 128px !important;
+      padding: 18px 26px !important;
+    }
+
+    .title h1 {
+      font-size: 28px !important;
+      line-height: 1.15 !important;
+    }
+
+    .title p {
+      font-size: 16px !important;
+    }
+
+    .top-line {
+      gap: 16px;
+      align-items: flex-start !important;
+      margin-bottom: 24px !important;
+    }
+
+    .stats {
+      display: grid !important;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      gap: 14px !important;
+      margin-bottom: 24px !important;
+    }
+
+    .stats .stat {
+      min-height: 94px !important;
+      height: auto !important;
+      overflow: visible !important;
+      align-items: center !important;
+    }
+
+    .stat-label {
+      line-height: 1.25 !important;
+    }
+
+    .stat-val {
+      line-height: 1.15 !important;
+      overflow-wrap: anywhere;
+    }
+
+    .grid2 {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.94fr) !important;
+      gap: 22px !important;
+      align-items: start !important;
+    }
+
+    .card {
+      overflow: hidden;
+    }
+
+    .form-body,
+    .billing,
+    .technical-log {
+      padding: 22px !important;
+    }
+
+    .input {
+      min-width: 0 !important;
+    }
+
+    .btn-primary {
+      max-width: 100%;
+    }
+
+    .inventory-table {
+      overflow: hidden !important;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    .table th,
+    .table td {
+      padding: 16px 18px !important;
+      vertical-align: middle;
+    }
+
+    .table th:nth-child(1),
+    .table td:nth-child(1) {
+      width: 26%;
+    }
+
+    .table th:nth-child(2),
+    .table td:nth-child(2) {
+      width: 14%;
+    }
+
+    .table th:nth-child(3),
+    .table td:nth-child(3) {
+      width: 15%;
+    }
+
+    .table th:nth-child(4),
+    .table td:nth-child(4) {
+      width: 10%;
+      text-align: center;
+    }
+
+    .table th:nth-child(5),
+    .table td:nth-child(5) {
+      width: 14%;
+    }
+
+    .table th:nth-child(6),
+    .table td:nth-child(6) {
+      width: 13%;
+    }
+
+    .table th:nth-child(7),
+    .table td:nth-child(7) {
+      width: 13%;
+    }
+
+    .sku {
+      display: inline-block;
+      max-width: 100%;
+      overflow-wrap: anywhere;
+    }
+
+    .filters {
+      gap: 10px !important;
+      flex-wrap: wrap;
+    }
+
+    .tech-grid {
+      grid-template-columns: 330px minmax(0, 1fr) !important;
+      gap: 20px !important;
+    }
+
+    .stage {
+      padding: 24px 28px !important;
+    }
+
+    .notif-grid {
+      grid-template-columns: minmax(0, 1.1fr) minmax(320px, .75fr) !important;
+      gap: 22px !important;
+    }
+
+    .customer-grid {
+      grid-template-columns: minmax(0, 1fr) minmax(300px, .45fr) !important;
+      gap: 22px !important;
+      align-items: stretch;
+    }
+
+    .customer-stats {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    }
+
+    .customer-form-card {
+      max-width: 760px !important;
+    }
+
+    /* BAR PROGRESS STYLING FIXED */
+    .customer-stage-line {
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      padding: 18px 0 34px;
+      margin-bottom: 20px;
+    }
+
+    .customer-stage-line:before {
+      content: "";
+      position: absolute;
+      left: 12.5%;
+      right: 12.5%;
+      top: 38px;
+      height: 3px;
+      background: #dfe5ed;
+      z-index: 0;
+    }
+
+    .customer-stage-fill {
+      position: absolute;
+      left: 12.5%;
+      top: 38px;
+      height: 3px;
+      background: #2563eb;
+      z-index: 1;
+      transition: width 0.3s ease;
+    }
+
+    .customer-step {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: #94a3b8;
+      font-weight: 750;
+      font-size: 13px;
+    }
+
+    .customer-dot {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 3px solid #d0d7e2;
+      background: #fff;
+      color: #94a3b8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 10px;
+      font-weight: 900;
+    }
+
+    .customer-step.done {
+      color: #075fec;
+    }
+
+    .customer-step.done .customer-dot {
+      background: #2563eb;
+      border-color: #2563eb;
+      color: #fff;
+    }
+
+    .summary-bar {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    @media (max-width: 1100px) {
+      .app {
+        grid-template-columns: 270px minmax(0, 1fr) !important;
+      }
+
+      .sidebar {
+        width: 270px;
+        min-width: 270px;
+      }
+
+      .main {
+        max-width: calc(100vw - 270px);
+        padding: 26px 24px 42px !important;
+      }
+
+      .stats,
+      .customer-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+
+      .grid2,
+      .tech-grid,
+      .notif-grid,
+      .analytics-grid,
+      .customer-grid {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .summary-bar {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .summary-bar {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(7, 26, 48, 0.4);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+
+    .modal-card {
+      width: 500px;
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 30px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+      animation: modalFadeIn 0.2s ease-out;
+    }
+
+    .modal-card h3 {
+      margin: 0 0 20px;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .modal-card .field {
+      margin-bottom: 18px;
+    }
+
+    .modal-card .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 850;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+      letter-spacing: 0.5px;
+    }
+
+    @keyframes modalFadeIn {
+      from {
+        transform: translateY(15px);
+        opacity: 0;
+      }
+
+      to {
+        transform: translateY(0);
+        opacity: 1;
+      }
+    }
+
+    .tooltip-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: help;
+    }
+
+    .tooltip-text {
+      visibility: hidden;
+      width: 260px;
+      background-color: var(--navy);
+      color: #fff;
+      text-align: center;
+      border-radius: 8px;
+      padding: 10px 14px;
+      position: absolute;
+      z-index: 10;
+      bottom: 110%;
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      font-size: 12px;
+      font-weight: normal;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      line-height: 1.4;
+    }
+
+    .tooltip-text::after {
+      content: "";
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      margin-left: -6px;
+      border-width: 6px;
+      border-style: solid;
+      border-color: var(--navy) transparent transparent transparent;
+    }
+
+    .tooltip-wrap:hover .tooltip-text {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .receipt-box {
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 20px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      color: #475569;
+    }
+
+    .receipt-row.total {
+      border-top: 1px dashed #cbd5e1;
+      padding-top: 12px;
+      margin-top: 8px;
+      font-weight: 900;
+      color: #0f172a;
+      font-size: 16px;
+    }
+
+    .receipt-disclaimer {
+      font-size: 11.5px;
+      color: #b45309;
+      margin-top: 16px;
+      line-height: 1.5;
+      background: #fffbeb;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #fde68a;
+    }
+
+    .status-alert {
+      background: #eef4ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      padding: 14px 18px;
+      border-radius: 10px;
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
+
+    .status-alert.warning {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #92400e;
+    }
+
+    .status-alert.success {
+      background: #ecfdf3;
+      border-color: #a7f3d0;
+      color: #065f46;
+    }
+
+    .queue-info-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      color: #166534;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 13px;
+      align-items: center;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="login" class="login-page">
+    <div class="login-brand">
+      <img class="login-logo-img" src="https://drive.google.com/thumbnail?id=12Ae40q9W9jo1yhd82h0PavFIKCgs64FB"
+        alt="Logo" class="app-logo">
+      <h1>TECHSERVECON</h1>
+      <p>Technical Service & CRM Platform</p>
+    </div>
+    <div class="login-card">
+      <div class="login-tabs">
+        <button class="login-tab active" data-login-tab="admin"><svg class="icon sm" viewBox="0 0 24 24">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg><span>Admin Portal</span></button>
+        <button class="login-tab" data-login-tab="tech"><svg class="icon sm" viewBox="0 0 24 24">
+            <path
+              d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.7-3.7a6 6 0 0 1-7.9 7.9l-6.6 6.6a2 2 0 0 1-2.8-2.8l6.6-6.6a6 6 0 0 1 7.9-7.9z">
+            </path>
+          </svg><span>Technician / Staff</span></button>
+        <button class="login-tab" data-login-tab="customer"><svg class="icon sm" viewBox="0 0 24 24">
+            <path
+              d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.1 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.33 1.77.63 2.61a2 2 0 0 1-.45 2.11L8.09 9.64a16 16 0 0 0 6.27 6.27l1.2-1.2a2 2 0 0 1 2.11-.45c.84.3 1.71.51 2.61.63A2 2 0 0 1 22 16.92z">
+            </path>
+          </svg><span>Customer</span></button>
+      </div>
+      <div class="login-form" id="adminLogin">
+        <div class="section-label">Admin Portal Login</div>
+        <div class="field"><label>Admin Email</label><input class="input" value="admin@techservecon.id" /></div>
+        <div class="field"><label>Password</label>
+          <div class="password-wrap"><input class="input" placeholder="Enter your password" type="password" /><svg
+              class="icon sm" viewBox="0 0 24 24">
+              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg></div>
+        </div>
+        <div class="login-row">
+          <div class="check"><span class="fake-check"></span>Remember Me</div><a class="link">Forgot password?</a>
+        </div>
+        <button class="btn-primary" onclick="loginAs('admin')">Login as Admin <svg class="icon sm" viewBox="0 0 24 24">
+            <path d="m9 18 6-6-6-6"></path>
+          </svg></button>
+        <div class="divider"></div>
+        <div class="register">New staff member? <a class="link">Register Staff Account</a></div>
+      </div>
+      <div class="login-form hidden" id="techLogin">
+        <div class="section-label">Technician Workspace Login</div>
+        <div class="field"><label>Employee ID</label><input class="input" value="TSC-2024-XXXX" /><small
+            class="muted">Format: TSC-YYYY-XXXX</small></div>
+        <div class="field"><label>Password</label>
+          <div class="password-wrap"><input class="input" placeholder="Enter your password" type="password" /><svg
+              class="icon sm" viewBox="0 0 24 24">
+              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg></div>
+        </div>
+        <button class="btn-primary" onclick="loginAs('tech')">Login to Workspace <svg class="icon sm"
+            viewBox="0 0 24 24">
+            <path d="m9 18 6-6-6-6"></path>
+          </svg></button>
+        <div class="divider"></div>
+        <div class="register">New staff member? <a class="link">Register Staff Account</a></div>
+      </div>
+      <div class="login-form hidden" id="customerLogin">
+        <div class="section-label">Customer Portal Login</div>
+        <div class="field"><label>WhatsApp Number</label><input class="input" value="+62 812 3456 7890" /></div>
+        <div class="field"><label>Password / OTP</label>
+          <div class="password-wrap"><input class="input" placeholder="Enter password or OTP" type="password" /><svg
+              class="icon sm" viewBox="0 0 24 24">
+              <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg></div>
+        </div>
+        <button class="btn-primary" onclick="loginAs('customer')">Login as Customer <svg class="icon sm"
+            viewBox="0 0 24 24">
+            <path d="m9 18 6-6-6-6"></path>
+          </svg></button>
+        <div class="divider"></div>
+        <div class="register">Don't have an account? <a class="link">Register via WhatsApp</a></div>
+      </div>
+    </div>
+    <div class="copyright">© 2026 TechServeCon CRM. All rights reserved.</div>
+  </div>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <div class="side-brand logo-full">
+        <img class="login-logo-img" src="https://drive.google.com/thumbnail?id=12Ae40q9W9jo1yhd82h0PavFIKCgs64FB"
+        alt="Logo" class="app-logo">
+        <div>
+          <h2>TECHSERVECON</h2>
+          <p>CRM Platform v2.0</p>
+        </div>
+      </div>
+      <nav class="menu">
+        <div class="menu-title">MAIN MENU</div>
+        <button class="nav-btn active" data-page="dashboard"><svg class="icon" viewBox="0 0 24 24">
+            <rect x="3" y="3" width="7" height="7"></rect>
+            <rect x="14" y="3" width="7" height="7"></rect>
+            <rect x="14" y="14" width="7" height="7"></rect>
+            <rect x="3" y="14" width="7" height="7"></rect>
+          </svg>Dashboard</button>
+        <button class="nav-btn customer-only" data-page="customer-form"><svg class="icon" viewBox="0 0 24 24">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <path d="M14 2v6h6"></path>
+            <path d="M8 13h8M8 17h6"></path>
+          </svg>Service Form</button>
+        <button class="nav-btn customer-only" data-page="customer-history"><svg class="icon" viewBox="0 0 24 24">
+            <path d="M3 12a9 9 0 1 0 3-6.7"></path>
+            <path d="M3 3v6h6"></path>
+            <path d="M12 7v5l3 2"></path>
+          </svg>Order History <span class="badge">7</span></button>
+        <button class="nav-btn customer-only" data-page="customer-membership"><svg class="icon" viewBox="0 0 24 24">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>Membership</button>
+        <button class="nav-btn customer-only" data-page="customer-points"><svg class="icon" viewBox="0 0 24 24">
+            <path d="M12 2l3 7h7l-5.5 4.5 2 7L12 16l-6.5 4.5 2-7L2 9h7z"></path>
+          </svg>Points <span class="badge">820</span></button>
+        
+        <button class="nav-btn admin-only" data-page="admin-orders"><svg class="icon" viewBox="0 0 24 24">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <path d="M14 2v6h6"></path>
+            <path d="M16 13H8M16 17H8M10 9H8"></path>
+          </svg>Order Management
+        
+        <button class="nav-btn staff-only" data-page="tech"><svg class="icon" viewBox="0 0 24 24">
+            <path
+              d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.7-3.7a6 6 0 0 1-7.9 7.9l-6.6 6.6a2 2 0 0 1-2.8-2.8l6.6-6.6a6 6 0 0 1 7.9-7.9z">
+            </path>
+          </svg>Tech Queue <span class="badge">12</span></button>
+        <button class="nav-btn admin-only" data-page="member-management"><svg class="icon" viewBox="0 0 24 24">
+            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="9" cy="7" r="4"></circle>
+            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+          </svg>Member Management<span class="badge">2</span></button>
+          <button class="nav-btn admin-only" data-page="inventory"><svg class="icon" viewBox="0 0 24 24">
+              <path d="m21 16-9 5-9-5V8l9-5 9 5z"></path>
+              <path d="m3.3 7.3 8.7 5 8.7-5M12 22V12"></path>
+            </svg>Inventory <span class="badge">5</span></button>
+          <button class="nav-btn admin-only" data-page="analytics"><svg class="icon" viewBox="0 0 24 24">
+              <path d="M3 3v18h18M7 16V9M12 16V5M17 16v-3"></path>
+            </svg>After-Sales & Analytics</button>
+          <button class="nav-btn staff-only" data-page="notifications"><svg class="icon" viewBox="0 0 24 24">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path>
+              <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+            </svg>Notifications <span class="badge">3</span></button>
+      </nav>
+      <div class="profile">
+        <div class="profile-row">
+          <div class="avatar" id="avatarText">AD</div>
+          <div><b id="profileName">Admin User</b><small id="profileSub">TSC-2024-0001 · Admin</small></div>
+        </div><button class="signout" onclick="signOut()"><svg class="icon sm" viewBox="0 0 24 24">
+            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path>
+          </svg>Sign Out</button>
+      </div>
+    </aside>
+    <main class="main">
+      <section id="page-dashboard" class="page"></section>
+      <section id="page-member-management" class="page hidden"></section>
+      <section id="page-admin-orders" class="page hidden"></section>
+      <section id="page-tech" class="page hidden"></section>
+      <section id="page-inventory" class="page hidden"></section>
+      <section id="page-analytics" class="page hidden"></section>
+      <section id="page-notifications" class="page hidden"></section>
+      <section id="page-customer-form" class="page hidden"></section>
+      <section id="page-customer-history" class="page hidden"></section>
+      <section id="page-customer-membership" class="page hidden"></section>
+      <section id="page-customer-points" class="page hidden"></section>
+    </main>
+    <div class="help">?</div>
+    <div id="toast" class="toast"></div>
+  </div>
+
+  <div id="editModal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <h3>Edit Message Template</h3>
+      <div class="field">
+        <label>Template Name (Read-Only)</label>
+        <input type="text" id="modalTemplateName" class="input" readonly
+          style="background: #f1f5f9; cursor: not-allowed; font-weight: 700; color: var(--navy);" />
+      </div>
+      <div class="field">
+        <label>Message Content</label>
+        <textarea id="modalTemplateMsg" class="input white textarea"
+          style="min-height: 160px; line-height: 1.5; font-family: inherit; resize: vertical;"></textarea>
+      </div>
+      <div class="actions" style="display: flex; justify-content: flex-end; gap: 10px; margin-top: 24px;">
+        <button class="btn" onclick="closeModal()">Discard</button>
+        <button class="btn blue-btn" onclick="saveTemplate()">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POP UP ADD ITEM INVENTORY -->
+  <div id="addItemModal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <h3>Add New Inventory Item</h3>
+      <div class="field"><label>Item Name</label><input type="text" id="addName" class="input white"
+          placeholder="e.g. SSD NVMe 1TB Samsung" /></div>
+      <div class="field"><label>SKU</label><input type="text" id="addSKU" class="input white"
+          placeholder="e.g. SSD-NVM-1TS" /></div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+        <div class="field">
+          <label>Category</label>
+          <select id="addCat" class="input white">
+            <option>Upgrade Kits</option>
+            <option>Protection</option>
+            <option>Essentials</option>
+          </select>
+        </div>
+        <div class="field"><label>Stock Quantity</label><input type="number" id="addStock" class="input white"
+            value="10" /></div>
+      </div>
+      <div class="field"><label>Price (Rp)</label><input type="text" id="addPrice" class="input white"
+          placeholder="e.g. Rp 1.500.000" /></div>
+      <div class="actions" style="justify-content: flex-end; margin-top: 24px;">
+        <button class="btn" onclick="closeAddItemModal()">Cancel</button>
+        <button class="btn blue-btn" onclick="saveNewItem()">Save Item</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- POP UP MEMBER MANAGEMENT -->
+   <div id="memberModal" class="modal-overlay hidden">
+    <div class="modal-card" style="width: 600px;">
+      <h3 id="modalName">Member Details</h3>
+      
+      <div style="background: #f8fafc; border-radius: 12px; padding: 18px; margin-bottom: 24px; border: 1px solid var(--line);">
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;">
+            <div><small class="muted">Email</small><br><b id="modalEmail">member@gmail.com</b></div>
+            <div><small class="muted">WhatsApp No.</small><br><b id="modalPhone">081234567890</b></div>
+            <div><small class="muted">Current Points</small><br><b class="blue" style="font-size: 18px;" id="modalPoints">1250</b></div>
+        </div>
+      </div>
+
+      <h4 style="margin: 0 0 12px; color: var(--navy);">Recent Point History</h4>
+      <div style="border: 1px solid var(--line); border-radius: 12px; overflow: hidden; margin-bottom: 24px;">
+          <table class="table" style="margin: 0;">
+            <thead>
+              <tr><th>Date</th><th>Activity</th><th>Points</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>15/05/2026</td><td>Discount Rp50.000</td><td><span class="red">-1000</span></td></tr>
+              <tr><td>28/05/2026</td><td>Laptop Service</td><td><span class="green">+300</span></td></tr>
+              <tr><td>12/06/2026</td><td>SSD Upgrade</td><td><span class="green">+200</span></td></tr>
+            </tbody>
+          </table>
+      </div>
+
+      <div class="actions" style="justify-content: flex-end;">
+        <button class="btn blue-btn" onclick="closeMemberModal()">Close Details</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let role = 'admin';
+    const pages = ['dashboard', 'member-management', 'admin-orders', 'tech', 'inventory', 'analytics', 'notifications', 'customer-form', 'customer-history', 'customer-membership', 'customer-points'];
+    const tickets = [
+      { code: 'TSC-092', name: 'Budi Santoso', device: 'Laptop ASUS X441MA', status: 'In Repair', stage: 3, dot: 'red', time: '2h 30m' },
+      { code: 'TSC-091', name: 'Siti Rahma', device: 'iPhone 14 Pro', status: 'Awaiting Approval', stage: 2, dot: 'orange', time: '1h 15m' },
+      { code: 'TSC-090', name: 'Budi Santoso', device: 'Dell XPS 15 9510', status: 'Ready for Pickup', stage: 4, dot: 'green', time: '4h 00m' },
+      { code: 'TSC-089', name: 'Dewi Lestari', device: 'Samsung Galaxy S23', status: 'Received', stage: 1, dot: 'orange', time: '0h 45m' }
+    ];
+    let selected = 0;
+    const statusMap = ['Received', 'Approval', 'In Repair', 'Ready', 'Completed'];
+    const stageLabels = ['Received &\nDiagnosed', 'Awaiting\nApproval', 'In\nRepair', 'Ready for\nPickup'];
+
+    let isPointsRedeemed = false;
+
+    function icon(name) { const icons = { users: '<svg class="icon" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"></path></svg>', clock: '<svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>', check: '<svg class="icon" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"></path></svg>', trend: '<svg class="icon" viewBox="0 0 24 24"><path d="m23 6-9.5 9.5-5-5L1 18"></path><path d="M17 6h6v6"></path></svg>', box: '<svg class="icon" viewBox="0 0 24 24"><path d="m21 16-9 5-9-5V8l9-5 9 5z"></path><path d="m3.3 7.3 8.7 5 8.7-5M12 22V12"></path></svg>', alert: '<svg class="icon" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.46 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"></path><path d="M12 9v4M12 17h.01"></path></svg>', bell: '<svg class="icon" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>', msg: '<svg class="icon" viewBox="0 0 24 24"><path d="M21 15a4 4 0 0 1-4 4H7l-4 4V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"></path></svg>', plus: '<svg class="icon sm" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg>', refresh: '<svg class="icon sm" viewBox="0 0 24 24"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path><path d="M3 3v5h5M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"></path><path d="M16 16h5v5"></path></svg>' }; return icons[name] || '' }
+    function toast(msg) { const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 1800) }
+
+    document.querySelectorAll('[data-login-tab]').forEach(b => b.onclick = () => { document.querySelectorAll('[data-login-tab]').forEach(x => x.classList.remove('active')); b.classList.add('active'); document.getElementById('adminLogin').classList.toggle('hidden', b.dataset.loginTab !== 'admin'); document.getElementById('techLogin').classList.toggle('hidden', b.dataset.loginTab !== 'tech'); document.getElementById('customerLogin').classList.toggle('hidden', b.dataset.loginTab !== 'customer') });
+
+    function loginAs(r) { role = r; document.getElementById('login').classList.add('hidden'); document.getElementById('app').classList.remove('hidden'); const sb = document.querySelector('.sidebar'); sb.classList.toggle('tech-role', r === 'tech'); sb.classList.toggle('customer-role', r === 'customer'); document.getElementById('profileName').textContent = r === 'admin' ? 'Admin User' : r === 'tech' ? 'Technician Staff' : 'Budi Santoso'; document.getElementById('profileSub').textContent = r === 'admin' ? 'TSC-2024-0001 · Admin' : r === 'tech' ? 'TSC-2024-0098 · Technician' : '+62 812 3456 7890 · Gold Member'; document.getElementById('avatarText').textContent = r === 'admin' ? 'AD' : r === 'tech' ? 'TS' : 'BS'; document.querySelectorAll('.nav-btn').forEach(btn => { btn.classList.remove('disabled-lock') }); showPage('dashboard'); }
+
+    function signOut() { document.getElementById('app').classList.add('hidden'); document.getElementById('login').classList.remove('hidden') }
+
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.onclick = () => { const p = btn.dataset.page; if (role === 'tech' && !['dashboard', 'tech', 'notifications'].includes(p)) { toast('Technician/Staff has access to Dashboard, Tech Queue, and Notifications only'); return } if (role === 'customer' && !['dashboard', 'customer-form', 'customer-history', 'customer-membership', 'customer-points'].includes(p)) { toast('Customer has access to Dashboard, Form, Order History, Membership, and Points only'); return } showPage(p) });
+
+    function showPage(p) { 
+      if (role === 'tech' && !['dashboard', 'tech', 'notifications'].includes(p)) p = 'dashboard'; 
+      if (role === 'customer' && !['dashboard', 'customer-form', 'customer-history', 'customer-membership', 'customer-points'].includes(p)) p = 'dashboard'; 
+      
+      if (p === 'dashboard') renderDashboard(); 
+      if (p === 'member-management') renderMemberManagement();
+      if (p === 'admin-orders') renderAdminOrders();
+      if (p === 'tech') renderTech(); 
+      if (p === 'inventory') renderInventory(); 
+      if (p === 'analytics') renderAnalytics(); 
+      if (p === 'notifications') renderNotifications(); 
+      if (p === 'customer-form') renderCustomerForm(); 
+      if (p === 'customer-history') renderCustomerHistory(); 
+      if (p === 'customer-membership') renderCustomerMembership(); 
+      if (p === 'customer-points') renderCustomerPoints(); 
+      
+      pages.forEach(x => { const el = document.getElementById('page-' + x); if (el) el.classList.toggle('hidden', x !== p) }); 
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.page === p)); 
+      window.scrollTo(0, 0); 
+    }
+
+    function renderDashboard() {
+      if (role === 'customer') {
+        document.getElementById('page-dashboard').innerHTML = `<div class="top-line"><div class="title"><h1>Customer Dashboard</h1><p>Hello Budi Santoso · Monitor your services, membership, and points</p></div><div class="customer-dashboard-actions"><button class="btn blue-btn" onclick="showPage('customer-form')">${icon('plus')} New Service Request</button><button class="btn" onclick="showPage('customer-history')">Order History</button></div></div><div class="customer-stats"><div class="card stat"><div><div class="stat-label">Orders History</div><div class="stat-val">1</div><div class="muted">TSC-092 in repair</div></div><div class="stat-icon blue-soft">${icon('clock')}</div></div><div class="card stat"><div><div class="stat-label">Membership</div><div class="stat-val">Gold</div><div class="muted">Priority service queue</div></div><div class="stat-icon purple-soft">★</div></div><div class="card stat"><div><div class="stat-label">Total Points</div><div class="stat-val">820</div><div class="muted">180 points left until service voucher</div></div><div class="stat-icon green-soft">✓</div></div></div><div class="customer-grid"><div class="card"><div class="card-head"><div><h3 class="card-title">Current Service Status</h3><div class="card-sub">Ticket TSC-092 · Laptop ASUS X441MA</div></div><span class="pill orange">Diagnose</span></div><div style="padding:24px"><div class="customer-stage-line"><div class="customer-stage-fill" style="width: 25%;"></div><div class="customer-step done"><div class="customer-dot">✓</div><span>Booking</span></div><div class="customer-step done"><div class="customer-dot" style="border-color: #2563eb; background: #eef4ff; color: #2563eb;">2</div><span style="color: #075fec;">Diagnose</span></div><div class="customer-step"><div class="customer-dot">3</div><span>Service</span></div><div class="customer-step"><div class="customer-dot">4</div><span>Done</span></div></div><button class="btn blue-btn" onclick="showPage('customer-history')">View Order Details</button></div></div><div class="member-card"><h2 style="margin:0">Gold Member</h2><p class="muted">Active benefits: 10% repair discount, priority queue, and bonus points.</p><div class="progress-big"><span style="width:82%"></span></div><b>820 / 1000 points</b><br><small class="muted">180 points left until service voucher.</small></div></div>`;
+        return
+      }
+      if (role === 'tech') {
+        document.getElementById('page-dashboard').innerHTML = `<div class="top-line"><div class="title"><h1>Technician Dashboard</h1><p>Workspace overview · 4 active tickets · 1 technician online</p></div><button class="btn blue-btn" onclick="showPage('tech')">${icon('plus')} Open Tech Queue</button></div><div class="stats"><div class="card stat"><div><div class="stat-label">Active Tickets</div><div class="stat-val">4</div><div class="muted">Assigned queue</div></div><div class="stat-icon blue-soft">${icon('users')}</div></div><div class="card stat"><div><div class="stat-label">In Repair</div><div class="stat-val">1</div><div class="muted">Currently handled</div></div><div class="stat-icon orange-soft">${icon('clock')}</div></div><div class="card stat"><div><div class="stat-label">Ready Pickup</div><div class="stat-val">1</div><div class="muted">Waiting customer</div></div><div class="stat-icon green-soft">${icon('check')}</div></div><div class="card stat"><div><div class="stat-label">Notifications</div><div class="stat-val">5</div><div class="muted">System alerts</div></div><div class="stat-icon purple-soft">${icon('bell')}</div></div></div><div class="grid2"><div class="card"><div class="card-head"><h3 class="card-title">Today Queue</h3><button class="link" onclick="showPage('tech')">View Tech Queue</button></div>${tickets.map((t, index) => `<button class="queue-card" onclick="selected=${index};showPage('tech')"><div class="queue-top"><span class="code">${t.code}</span><span class="dot" style="background:${t.dot === 'red' ? '#ef4444' : t.dot === 'orange' ? '#f59e0b' : '#10b981'}"></span><span class="time">${t.time}</span></div><h3>${t.name}</h3><p>${t.device}</p><span class="pill">${t.status}</span></button>`).join('')}</div><div class="card"><div class="card-head"><h3 class="card-title">Latest Notifications</h3><button class="link" onclick="showPage('notifications')">Open Notifications</button></div><div class="notif-list"><div class="notif-item client"><div class="notif-icon blue">♙</div><div><h4>[Client Activity]</h4><p>Ticket #TSC-092 — Customer approved repair cost.</p></div><span class="muted">15 mins ago</span></div><div class="notif-item"><div class="notif-icon">✓</div><div><h4>[Ticket Closed]</h4><p>Ticket #TSC-089 completed & picked up.</p></div><span class="muted">1h ago</span></div></div></div></div>`;
+        return
+      }
+      document.getElementById('page-dashboard').innerHTML = `<div class="top-line"><div class="title"><h1>Admin Dashboard</h1><p>Admin Dashboard · ${todayEnglishDate()}</p></div><div class="live"><span class="dot"></span>Live</div></div><div class="stats"><div class="card stat"><div><div class="stat-label">Total Orders Today</div><div class="stat-val">24</div></div><div class="stat-icon blue-soft">${icon('users')}</div></div><div class="card stat"><div><div class="stat-label">Pending Diagnosis</div><div class="stat-val">7</div></div><div class="stat-icon orange-soft">${icon('clock')}</div></div><div class="card stat"><div><div class="stat-label">Completed Today</div><div class="stat-val">11</div></div><div class="stat-icon green-soft">${icon('check')}</div></div><div class="card stat"><div><div class="stat-label">Revenue Today</div><div class="stat-val">Rp 4.2M</div></div><div class="stat-icon purple-soft">${icon('trend')}</div></div></div><div class="grid2"><div class="card"><div class="card-head"><div><h3 class="card-title">Customer Intake Form</h3><div class="card-sub">Register new service order</div></div><span class="pill">NEW ORDER</span></div><div class="form-body"><div class="form-grid"><div><label class="label">Customer Name</label><input class="input" placeholder="e.g. Budi Santoso"></div><div><label class="label">WhatsApp Number</label><input class="input" placeholder="+62 812 3456 7890"></div><div class="span2"><label class="label">Unit Type</label><select class="input white"><option>Select unit type...</option><option>Laptop</option><option>Smartphone</option></select></div><div><label class="label">Brand</label><input class="input" placeholder="e.g. ASUS, Apple, Dell"></div><div><label class="label">Model</label><input class="input" placeholder="e.g. X441MA, iPhone 14"></div><div class="span2"><label class="label">Serial Number / IMEI</label><input class="input" placeholder="Enter serial number or IMEI"></div><div class="span2"><label class="label">Problem Description</label><textarea class="input white textarea" placeholder="Describe the issue in detail..."></textarea></div><div class="span2"><div class="info-box"><span>ⓘ &nbsp; Estimated Completion</span><b>3-5 Business Days</b></div></div></div></div></div><div><div class="card"><div class="card-head"><div><h3 class="card-title">Dynamic Billing</h3><div class="card-sub">Auto-calculated service cost</div></div></div><div class="billing"><div class="fee"><div><b>Initial Diagnosis Fee</b><br><span>Mandatory assessment charge</span></div><b>Rp 50.000</b></div><button class="toggle-box" onclick="toggleRepair(this)"><div><b>Repair Continues?</b><br><span class="muted">Toggle ON if customer approves repair</span><div class="credit">✓ Fee Credited <span>- Rp 50.000</span></div></div><span class="toggle"></span></button><label class="label">Parts Cost (Rp)</label><input class="input" value="0"><br><br><label class="label">Labor Cost (Rp)</label><input class="input" value="0"><div class="bill"><div class="bill-head">BILL SUMMARY</div><div class="bill-row"><span>Diagnosis Fee</span><span>Rp 50.000</span></div><div class="bill-row total"><span>Total</span><span class="blue">Rp 50.000</span></div></div><button class="btn-primary" onclick="toast('Service ticket created and WhatsApp sent')">${icon('msg')} Generate Service Ticket & Send WhatsApp</button></div></div><div class="card recent"><div class="card-head"><h3 class="card-title">Recent Orders</h3><button class="link" onclick="showPage('admin-orders')">View All</button></div>${['Budi Santoso|Laptop ASUS X441|Diagnose|orange', 'Siti Rahma|iPhone 14 Pro|In Repair|blue', 'Ahmad Fajar|Dell XPS 15|Completed - Diagnose Only|purple', 'Budi Santoso|Samsung S23|Failed Drop-off|red-berry', 'Dewi Lestari|Tablet S8|Completed|cyan'].map((r, i) => { let a = r.split('|'); return `<div class="recent-item"><div style="display:flex;gap:14px;align-items:center"><span class="ticket-mini">0${92 - i}</span><div><b>${a[0]}</b><br><span class="muted">${a[1]}</span></div></div><span class="pill ${a[3]}">${a[2]}</span></div>` }).join('')}</div></div></div>`
+    }
+
+    // ADMIN ORDERS (LIST & DETAIL TRANSACTIONS)
+    function renderAdminOrders(orderId = null) {
+      const container = document.getElementById('page-admin-orders');
+
+      if (!orderId) {
+        container.innerHTML = `
+          <div class="top-line">
+            <div class="title">
+              <h1>Order Management</h1>
+              <p>Manage customer service orders, monitor statuses, and process final payments</p>
+            </div>
+          </div>
+          <div class="summary-bar">
+            <div class="card stat" style="flex-direction: column; text-align: center; justify-content: center; padding: 12px; height: auto; min-height: 86px;">
+              <div class="stat-val" style="font-size: 22px;">1</div>
+              <div class="stat-label" style="margin-top: 4px; font-size: 11px;">Booking</div>
+            </div>
+            <div class="card stat" style="flex-direction: column; text-align: center; justify-content: center; padding: 12px; height: auto; min-height: 86px;">
+              <div class="stat-val" style="font-size: 22px; color: var(--orange);">3</div>
+              <div class="stat-label" style="margin-top: 4px; font-size: 11px;">Diagnose/Awaiting</div>
+            </div>
+            <div class="card stat" style="flex-direction: column; text-align: center; justify-content: center; padding: 12px; height: auto; min-height: 86px;">
+              <div class="stat-val" style="font-size: 22px; color: var(--blue);">1</div>
+              <div class="stat-label" style="margin-top: 4px; font-size: 11px;">Service</div>
+            </div>
+            <div class="card stat" style="flex-direction: column; text-align: center; justify-content: center; padding: 12px; height: auto; min-height: 86px;">
+              <div class="stat-val" style="font-size: 22px; color: var(--green);">2</div>
+              <div class="stat-label" style="margin-top: 4px; font-size: 11px;">Ready / Warranty</div>
+            </div>
+            <div class="card stat" style="flex-direction: column; text-align: center; justify-content: center; padding: 12px; height: auto; min-height: 86px;">
+              <div class="stat-val" style="font-size: 22px; color: var(--muted);">3</div>
+              <div class="stat-label" style="margin-top: 4px; font-size: 11px;">Completed/Failed</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title">Active Orders</h3>
+            </div>
+            <div class="order-row">
+              <div><b class="blue">TSC-099</b><br><b>Budi Santoso - Tablet Note 10</b><br><span class="muted">Cancelled - Missed Drop-off</span></div>
+              <span class="pill red-berry">Cancelled</span>
+              <button class="pill" onclick="renderAdminOrders('TSC-099')">View Order</button>
+            </div>
+            <div class="order-row">
+              <div><b class="blue">TSC-098</b><br><b>Budi Santoso - iPad Pro 11</b><br><span class="muted">Completed - Diagnose Only</span></div>
+              <span class="pill purple">Completed</span>
+              <button class="pill" onclick="renderAdminOrders('TSC-098')">View Order</button>
+            </div>
+            <div class="order-row">
+              <div><b class="blue">TSC-097</b><br><b>Budi Santoso - Galaxy Watch 5</b><br><span class="muted">Warranty Expired</span></div>
+              <span class="pill cyan">Completed</span>
+              <button class="pill" onclick="renderAdminOrders('TSC-097')">View Order</button>
+            </div>
+            <div class="order-row">
+              <div><b class="blue">TSC-096</b><br><b>Budi Santoso - Galaxy Tab S7</b><br><span class="muted">Active Warranty</span></div>
+              <span class="pill green">Warranty Period</span>
+              <button class="pill" onclick="renderAdminOrders('TSC-096')">View Order</button>
+            </div>
+            <div class="order-row">
+              <div><b class="blue">TSC-095</b><br><b>Budi Santoso - Samsung Galaxy S23</b><br><span class="muted">Awaiting Device Drop-off</span></div>
+              <span class="pill gray">Booking</span>
+              <button class="pill" onclick="renderAdminOrders('TSC-095')">View Order</button>
+            </div>
+            <div class="order-row">
+              <div><b class="blue">TSC-094</b><br><b>Rina Melati - Lenovo Yoga</b><br><span class="muted">In Repair</span></div>
+              <span class="pill blue">Service</span>
+              <button class="pill" onclick="renderAdminOrders('TSC-094')">View Order</button>
+            </div>
+            <div class="order-row">
+              <div><b class="blue">TSC-093</b><br><b>Joko Anwar - Acer Nitro 5</b><br><span class="muted">Diagnosing Issue</span></div>
+              <span class="pill orange">Diagnose</span>
+              <button class="pill" onclick="renderAdminOrders('TSC-093')">View Order</button>
+            </div>
+            <div class="order-row">
+              <div><b class="blue">TSC-092</b><br><b>Budi Santoso - Laptop ASUS X441MA</b><br><span class="muted">Diagnosis Completed</span></div>
+              <span class="pill orange">Diagnose</span>
+              <button class="pill" onclick="renderAdminOrders('TSC-092')">View Order</button>
+            </div>
+            <div class="order-row">
+              <div><b class="blue">TSC-091</b><br><b>Siti Rahma - iPhone 14 Pro</b><br><span class="muted">Awaiting Customer Approval</span></div>
+              <span class="pill orange">Awaiting Approval</span>
+              <button class="pill" onclick="renderAdminOrders('TSC-091')">View Order</button>
+            </div>
+            <div class="order-row">
+              <div><b class="blue">TSC-090</b><br><b>Budi Santoso - Dell XPS 15 9510</b><br><span class="muted">Ready for Customer Pickup</span></div>
+              <span class="pill green">Ready for Pickup</span>
+              <button class="pill" onclick="renderAdminOrders('TSC-090')">Process Payment</button>
+            </div>
+          </div>
+        `;
+      } else {
+        if (orderId === 'TSC-091') {
+          container.innerHTML = `
+            <div class="top-line">
+              <div class="title">
+                <h1>Order Detail</h1>
+                <p>Transaction ID: ${orderId}</p>
+              </div>
+              <button class="btn" onclick="renderAdminOrders(null)">← Back to Orders</button>
+            </div>
+            <div class="card" style="margin-bottom: 24px;">
+              <div class="card-head">
+                <div><h3 class="card-title">TSC-091 <span class="pill orange" style="margin-left: 8px;">Awaiting Approval</span></h3><div class="card-sub">Siti Rahma - iPhone 14 Pro</div></div>
+              </div>
+              <div style="padding: 24px;">
+                <div class="customer-stage-line">
+                  <div class="customer-stage-fill" style="width: 25%;"></div>
+                  <div class="customer-step done"><div class="customer-dot">✓</div><span>Booking</span></div>
+                  <div class="customer-step done"><div class="customer-dot" style="border-color: #2563eb; background: #eef4ff; color: #2563eb;">2</div><span style="color: #075fec;">Diagnose</span></div>
+                  <div class="customer-step"><div class="customer-dot">3</div><span>Service</span></div>
+                  <div class="customer-step"><div class="customer-dot">4</div><span>Done</span></div>
+                </div>
+                <div class="status-alert warning">
+                  <div>
+                    <b>Diagnosis Completed - Awaiting Customer Approval</b><br>
+                    <span style="font-weight: normal; font-size: 13px; color: #92400e;">The diagnosis has been sent. Awaiting customer confirmation via the Customer Portal.</span>
+                  </div>
+                  <div><span class="pill" style="background: #fff; border: 1px solid #fde68a; color: #b45309;">⏳ Waiting</span></div>
+                </div>
+                <div class="receipt-box">
+                   <div style="text-align: center; margin-bottom: 16px; font-weight: 800; color: #0f172a; letter-spacing: 1px;">DIAGNOSIS RESULT & ESTIMATION</div>
+                   <div class="receipt-row"><span>Diagnosis Fee</span><span>Rp 50.000</span></div>
+                   <div class="receipt-row"><span>Screen Replacement</span><span>Rp 2.500.000</span></div>
+                   <div class="receipt-row"><span>Labor Cost</span><span>Rp 250.000</span></div>
+                   <div class="receipt-row total"><span>Total Estimated Cost</span><span>Rp 2.800.000</span></div>
+                </div>
+                <div style="margin-top: 20px; text-align:center;">
+                   <span class="muted" style="font-size: 14px;"><i>You are viewing this order in View-Only mode. Waiting for customer action.</i></span>
+                </div>
+              </div>
+            </div>`;
+        } else if (orderId === 'TSC-090') {
+          isPointsRedeemed = false;
+          container.innerHTML = `
+            <div class="top-line">
+              <div class="title">
+                <h1>Checkout & Payment</h1>
+                <p>Transaction ID: ${orderId}</p>
+              </div>
+              <button class="btn" onclick="renderAdminOrders(null)">← Back to Orders</button>
+            </div>
+            
+            <div class="card" style="margin-bottom: 24px;">
+              <div class="card-head">
+                <div><h3 class="card-title">TSC-090 <span class="pill green" style="margin-left: 8px;">Ready for Pickup</span></h3><div class="card-sub">Budi Santoso - Dell XPS 15 9510</div></div>
+              </div>
+              <div style="padding: 24px 24px 0 24px;">
+                <div class="customer-stage-line">
+                  <div class="customer-stage-fill" style="width: 75%;"></div>
+                  <div class="customer-step done"><div class="customer-dot">✓</div><span>Booking</span></div>
+                  <div class="customer-step done"><div class="customer-dot">✓</div><span>Diagnose</span></div>
+                  <div class="customer-step done"><div class="customer-dot">✓</div><span>Service</span></div>
+                  <div class="customer-step done"><div class="customer-dot" style="border-color: #2563eb; background: #eef4ff; color: #2563eb;">4</div><span style="color: #075fec;">Done</span></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid2">
+              <div class="card">
+                <div class="card-head"><h3 class="card-title">Order Summary</h3></div>
+                <div style="padding: 24px;">
+                  <div class="receipt-box" style="margin-top: 0;" id="adminBillContainer">
+                     <!-- Dynamic Content Rendered Here via calcAdminTotal -->
+                  </div>
+                </div>
+              </div>
+
+              <div class="card">
+                <div class="card-head"><h3 class="card-title">Transaction Processing</h3></div>
+                <div style="padding: 24px;">
+                  <div class="fee" style="margin-bottom:16px;">
+                    <div><b>Diagnosis Fee Waived</b><br><span style="font-size: 13px;">Auto-applied for proceeded service</span></div>
+                    <b class="green">-Rp 50.000</b>
+                  </div>
+
+                  <div class="info-box" style="margin-bottom:12px; border-color:#e2e8f0; background:#f8fafc; color:#0f172a;">
+                    <span>Customer Available Points:</span>
+                    <b class="blue" style="font-size: 18px;">1250 pts</b>
+                  </div>
+                  
+                  <button class="toggle-box" id="adminPtsToggle" onclick="togglePointsDiscount(this)">
+                    <div><b>Redeem 1000 Points</b><br><span class="muted">-Rp 50.000 discount</span></div>
+                    <span class="toggle"></span>
+                  </button>
+
+                  <label class="label">Additional Manual Discount (Rp)</label>
+                  <input type="number" id="adminManualDiscount" class="input white" value="0" onkeyup="calcAdminTotal()" onchange="calcAdminTotal()" style="margin-bottom:18px;">
+
+                  <label class="label">Payment Method</label>
+                  <select id="adminPayType" class="input white" style="margin-bottom:24px;">
+                    <option value="qris">QRIS</option>
+                    <option value="cash">Cash</option>
+                  </select>
+                  
+                  <button class="btn-primary" style="width:100%" onclick="toast('Transaction Saved & Completed! Printing Receipt...')">Save & Complete Transaction</button>
+                </div>
+              </div>
+            </div>
+          `;
+          setTimeout(calcAdminTotal, 0);
+        } else {
+           container.innerHTML = `
+            <div class="top-line">
+              <div class="title">
+                <h1>Order Detail</h1>
+                <p>Transaction ID: ${orderId}</p>
+              </div>
+              <button class="btn" onclick="renderAdminOrders(null)">← Back to Orders</button>
+            </div>
+            <div class="card"><div style="padding: 24px;">Order details for ${orderId} goes here (View-Only Mode).</div></div>
+           `;
+        }
+      }
+    }
+
+    function togglePointsDiscount(el) {
+       el.classList.toggle('approved');
+       el.querySelector('.toggle').classList.toggle('on');
+       isPointsRedeemed = el.classList.contains('approved');
+       calcAdminTotal();
+    }
+
+    function calcAdminTotal() {
+       let baseSubtotal = 1100000; 
+       let diagWaive = 50000;
+       let ptsDisc = isPointsRedeemed ? 50000 : 0;
+       let manDisc = parseInt(document.getElementById('adminManualDiscount').value) || 0;
+       let grandTotal = baseSubtotal - diagWaive - ptsDisc - manDisc;
+       if(grandTotal < 0) grandTotal = 0;
+
+       let billHtml = `<div style="text-align: center; margin-bottom: 16px; font-weight: 800; color: #0f172a; letter-spacing: 1px;">SERVICE INVOICE</div>`;
+       billHtml += `<div class="receipt-row"><span>Diagnosis Fee</span><span>Rp 50.000</span></div>`;
+       billHtml += `<div class="receipt-row"><span>Keyboard Module Replacement</span><span>Rp 850.000</span></div>`;
+       billHtml += `<div class="receipt-row"><span>Labor Cost</span><span>Rp 200.000</span></div>`;
+       billHtml += `<div class="receipt-row total"><span>Subtotal Base</span><span>Rp ${baseSubtotal.toLocaleString('id-ID')}</span></div>`;
+       
+       billHtml += `<div class="receipt-row" style="margin-top: 14px;"><span class="green">Diagnosis Waived</span><span class="green">-Rp ${diagWaive.toLocaleString('id-ID')}</span></div>`;
+       
+       if (isPointsRedeemed) {
+         billHtml += `<div class="receipt-row"><span class="green">Reward redeem (1000 pts)</span><span class="green">-Rp ${ptsDisc.toLocaleString('id-ID')}</span></div>`;
+       }
+       if (manDisc > 0) {
+         billHtml += `<div class="receipt-row"><span class="green">Manual Discount</span><span class="green">-Rp ${manDisc.toLocaleString('id-ID')}</span></div>`;
+       }
+
+       billHtml += `<div class="receipt-row total" style="margin-top: 14px; font-size: 20px;"><span>Grand Total</span><span class="blue">Rp ${grandTotal.toLocaleString('id-ID')}</span></div>`;
+       
+       document.getElementById('adminBillContainer').innerHTML = billHtml;
+    }
+
+    function renderMemberManagement() {
+      document.getElementById('page-member-management').innerHTML = `
+      <div class="top-line">
+        <div class="title">
+          <h1>Member Management</h1>
+          <p>Manage member data and customer loyalty points.</p>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="card stat" style="width: 100%;">
+          <div><div class="stat-label">TOTAL MEMBERS</div><div class="stat-val">67</div></div>
+          <div class="stat-icon blue-soft">${icon('users')}</div>
+        </div>
+        <div class="card stat" style="width: 100%;">
+          <div><div class="stat-label">READY TO REDEEM</div><div class="stat-val">17</div></div>
+          <div class="stat-icon green-soft">${icon('check')}</div>
+        </div>
+        <div class="card stat" style="width: 100%;">
+          <div><div class="stat-label">1000 POINTS VALUE</div><div class="stat-val">Rp 50.000</div></div>
+          <div class="stat-icon orange-soft">${icon('trend')}</div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head">
+          <h3 class="card-title">Member Data</h3>
+        </div>
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Membership</th>
+              <th>Points</th>
+              <th>Status</th>
+              <th>Details</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Budi Santoso</b></td>
+              <td><span class="pill green">Gold</span></td>
+              <td>1250</td>
+              <td><span class="pill green">Ready to Redeem</span></td>
+              <td><button class="pill" onclick="openMemberModal('Budi Santoso', 'budi@gmail.com', '081234567890', 1250)">View Details</button></td>
+            </tr>
+            <tr>
+              <td><b>Siti Rahma</b></td>
+              <td><span class="pill gray">Silver</span></td>
+              <td>750</td>
+              <td><span class="pill gray">Insufficient</span></td>
+              <td><button class="pill" onclick="openMemberModal('Siti Rahma', 'siti@gmail.com', '085612345678', 750)">View Details</button></td>
+            </tr>
+            <tr>
+              <td><b>Ahmad Fajar</b></td>
+              <td><span class="pill green">Gold</span></td>
+              <td>980</td>
+              <td><span class="pill gray">Insufficient</span></td>
+              <td><button class="pill" onclick="openMemberModal('Ahmad Fajar', 'ahmad@gmail.com', '081198765432', 980)">View Details</button></td>
+            </tr>
+            <tr>
+              <td><b>Citra Lestari</b></td>
+              <td><span class="pill purple">Platinum</span></td>
+              <td>2150</td>
+              <td><span class="pill green">Ready to Redeem</span></td>
+              <td><button class="pill" onclick="openMemberModal('Citra Lestari', 'citra@gmail.com', '082233445566', 2150)">View Details</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>`;
+    }
+
+    function toggleRepair(el) { el.classList.toggle('approved'); el.querySelector('.toggle').classList.toggle('on') }
+
+    function renderTech() {
+      const t = tickets[selected];
+      const pct = t.stage === 1 ? 0 : t.stage === 2 ? 33 : t.stage === 3 ? 66 : 100;
+
+      const initialUpsellList = window.inventoryRows ? window.inventoryRows.slice(0, 3) : [];
+      let upsellHtml = initialUpsellList.map(r => `
+          <div class="component" onclick="toast('Added ${r[0]} to bill')">
+            <div><b>${r[0]}</b><br><span class="muted">${r[4]}</span></div>
+            <button class="pill">Add</button>
+          </div>
+        `).join('');
+
+      document.getElementById('page-tech').innerHTML = `
+        <div class="top-line"><div class="title"><h1>Technician Queue</h1><p>4 active tickets · 1 technician online</p></div><button class="btn blue-btn" onclick="toast('New Ticket is for demo purposes only')">${icon('plus')} New Ticket</button></div>
+        <div class="tech-grid">
+          <div>
+            <div class="queue-title">Active Queue</div>
+            ${tickets.map((x, i) => `<div class="ticket-card ${i === selected ? 'active' : ''}" onclick="selected=${i};renderTech()"><div class="ticket-top"><span class="code">${x.code}</span><span class="dot" style="background:${x.dot === 'red' ? '#ef4444' : x.dot === 'orange' ? '#f59e0b' : '#10b981'}"></span><span class="time">${icon('clock').replace('class="icon"', 'class="icon sm"')} ${x.time}</span></div><h3>${x.name}</h3><p>${x.device}</p><span class="pill">${x.status}</span></div>`).join('')}
+          </div>
+          <div>
+            <div class="card stage">
+              <h3>SERVICE STAGE TRACKER — ${t.code}</h3>
+              <div class="tracker"><div class="tracker-fill" style="width:${pct * .86}%"></div>${stageLabels.map((l, i) => `<div class="step ${t.stage > i + 1 ? 'done' : t.stage === i + 1 ? 'current' : ''}"><div class="circle">${t.stage > i + 1 ? '✓' : i + 1}</div><label>${l.replaceAll('\n', '<br>')}</label></div>`).join('')}</div>
+              <button class="btn-primary advance" onclick="advanceStage()">Advance to: ${statusMap[Math.min(t.stage + 1, 4)]} <svg class="icon sm" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"></path></svg></button>
+            </div>
+            <div class="card">
+              <div class="card-head"><h3 class="card-title">Technical Log</h3><span class="pill orange">HARDWARE / MICRO-SOLDERING</span></div>
+              <div class="technical-log"><div class="serial"><div>${icon('bell').replace('class="icon"', 'class="icon sm"')} <small>LOCKED SERIAL NUMBER</small><br><b>SN20240610-A1</b></div><span class="pill red">READ ONLY</span></div><div class="two-info"><div class="info-card"><span class="blue">${icon('users')}</span><div><small class="section-label">Customer</small><br><b>${t.name}</b></div></div><div class="info-card"><span class="blue">${icon('box')}</span><div><small class="section-label">Device</small><br><b>${t.device}</b></div></div></div><label class="label">Hardware & Micro-Soldering Notes</label><textarea class="logarea">Board visual inspection: C112 capacitor missing near USB-C port. Requires micro-soldering to bridge circuit. LCD cable connector pins intact. Will replace thermal compound during service.</textarea></div>
+            </div>
+            <div class="card upsell">
+              <div class="card-head"><h3 class="card-title">⚡ Live Upselling Module</h3><span class="pill green">LINKED TO INVENTORY</span></div>
+              <div class="technical-log">
+                <input type="text" class="input search" style="margin-bottom:12px; width:100%; border:1px solid var(--line); border-radius:9px; height:44px; padding:0 14px;" placeholder="⌕ Search components (e.g. RAM, SSD...)" onkeyup="searchUpsell(this.value)">
+                <div id="upsell-results">
+                  ${upsellHtml}
+                </div>
+                <div class="subtotal"><span>Parts Subtotal</span><span>Rp 0</span></div>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function advanceStage() { let t = tickets[selected]; if (t.stage < 4) { t.stage++; t.status = statusMap[t.stage - 1]; toast('Status ' + t.code + ' changed to ' + t.status) } else { t.status = 'Completed'; toast('Ticket ' + t.code + ' completed') } renderTech() }
+
+    let rows = [['RAM DDR4 16GB Kingston', 'MEM-DDR4-16K', 'Upgrade Kits', 3, 'Rp 850.000', 'Fast-Moving', 'Low Stock'], ['SSD NVMe 512GB Samsung', 'SSD-NVM-512S', 'Upgrade Kits', 8, 'Rp 1.200.000', 'Fast-Moving', 'In Stock'], ['Laptop Cooling Pad RGB', 'UPG-CPD-RGB', 'Upgrade Kits', 12, 'Rp 280.000', 'Slow-Moving', 'In Stock'], ['DDR4 RAM 8GB Generic', 'MEM-DDR4-8G', 'Upgrade Kits', 5, 'Rp 420.000', 'Fast-Moving', 'Low Stock'], ['Screen Protector Universal 14"', 'PRO-SCR-14U', 'Protection', 15, 'Rp 45.000', 'Slow-Moving', 'In Stock'], ['Anti-Glare Film 15.6"', 'PRO-GLR-156', 'Protection', 6, 'Rp 55.000', 'Slow-Moving', 'In Stock'], ['Thermal Paste Arctic MX-4', 'THP-ARCT-MX4', 'Essentials', 2, 'Rp 75.000', 'Fast-Moving', 'Low Stock'], ['LCD Cable Universal 40-pin', 'CBL-LCD-40P', 'Essentials', 4, 'Rp 125.000', 'Fast-Moving', 'Low Stock'], ['Battery iPhone 14 OEM', 'BAT-IPH-140', 'Essentials', 7, 'Rp 350.000', 'Fast-Moving', 'In Stock'], ['Isopropyl Alcohol 99% 100ml', 'CHM-IPA-100', 'Essentials', 1, 'Rp 35.000', 'Fast-Moving', 'Low Stock']];
+    window.inventoryRows = rows;
+
+    function renderInventory() {
+      document.getElementById('page-inventory').innerHTML = `
+        <div class="top-line"><div class="title"><h1>Inventory & Sparepart</h1><p>${window.inventoryRows.length} total SKUs registered</p></div><div class="actions"><button class="btn" onclick="toast('Inventory data synced')">${icon('refresh')} Sync</button><button class="btn blue-btn" onclick="openAddItemModal()">${icon('plus')} Add Item</button></div></div>
+        <div class="stats">
+          <div class="card stat"><div><div class="stat-label">Total SKUs</div><div class="stat-val">${window.inventoryRows.length}</div><div class="muted">Across 3 categories</div></div><div class="stat-icon blue-soft">${icon('box')}</div></div>
+          <div class="card stat"><div><div class="stat-label">Low Stock Alerts</div><div class="stat-val red">5</div><div class="muted">Items ≤ 5 units remaining</div></div><div class="stat-icon" style="background:#fff1f1;color:#ef4444">${icon('alert')}</div></div>
+          <div class="card stat"><div><div class="stat-label">Stock Valuation</div><div class="stat-val">Rp 21.750.000</div><div class="muted">Total inventory value</div></div><div class="stat-icon green-soft">${icon('trend')}</div></div>
+        </div>
+        <div class="card inventory-table">
+          <div class="filters">
+            <button class="filter active" onclick="filterInv('All Items',this)">All Items</button>
+            <button class="filter" onclick="filterInv('Upgrade Kits',this)">Upgrade Kits</button>
+            <button class="filter" onclick="filterInv('Protection',this)">Protection</button>
+            <button class="filter" onclick="filterInv('Essentials',this)">Essentials</button>
+            <input type="text" class="input filter-search" placeholder="⌕ Search SKU or name..." onkeyup="searchInv(this.value)" style="height: 36px; border:1px solid #e2e8f0; margin-left:auto;">
+          </div>
+          <div id="invTable"></div>
+        </div>`;
+      drawInv(window.inventoryRows);
+    }
+
+    function drawInv(rowsData) {
+      document.getElementById('invTable').innerHTML = `<table class="table"><thead><tr><th>Item Name</th><th>SKU</th><th>Category</th><th>Stock</th><th>Price</th><th>Velocity</th><th>Status</th></tr></thead><tbody>${rowsData.map(r => `<tr class="${r[6] === 'Low Stock' ? 'low' : ''}"><td>${r[6] === 'Low Stock' ? '<span class="red">⚠</span> ' : ''}${r[0]}</td><td><span class="sku">${r[1]}</span></td><td><span class="pill ${r[2] === 'Essentials' ? 'green' : r[2] === 'Protection' ? 'purple' : ''}">${r[2]}</span></td><td class="${r[3] <= 5 ? 'red' : ''}">${r[3]}</td><td>${r[4]}</td><td class="${r[5] === 'Fast-Moving' ? 'green' : 'muted'}">▥ ${r[5]}</td><td>${r[6] === 'Low Stock' ? `<span class="red">Low Stock</span> <button class="pill" onclick="toast('Reorder request created')">Reorder</button>` : `<span class="pill green">In Stock</span>`}</td></tr>`).join('')}</tbody></table><div class="table-foot"><span>${rowsData.length} items shown</span></div>`
+    }
+
+    function filterInv(cat, btn) {
+      document.querySelectorAll('.filter').forEach(f => f.classList.remove('active'));
+      btn.classList.add('active');
+      drawInv(cat === 'All Items' ? window.inventoryRows : window.inventoryRows.filter(r => r[2] === cat));
+    }
+
+    function searchInv(val) {
+      const v = val.toLowerCase();
+      const filtered = window.inventoryRows.filter(r => r[0].toLowerCase().includes(v) || r[1].toLowerCase().includes(v));
+      drawInv(filtered);
+    }
+
+    function searchUpsell(val) {
+      const v = val.toLowerCase();
+      const filtered = window.inventoryRows.filter(r => r[0].toLowerCase().includes(v) || r[1].toLowerCase().includes(v)).slice(0, 4);
+
+      if (filtered.length === 0) {
+        document.getElementById('upsell-results').innerHTML = `<p class="muted" style="padding:14px;">No components found.</p>`;
+        return;
+      }
+
+      document.getElementById('upsell-results').innerHTML = filtered.map(r => `
+        <div class="component" onclick="toast('Added ${r[0]} to bill')">
+          <div><b>${r[0]}</b><br><span class="muted">${r[4]}</span></div>
+          <button class="pill">Add</button>
+        </div>
+      `).join('');
+    }
+
+    function openAddItemModal() {
+      document.getElementById('addItemModal').classList.remove('hidden');
+    }
+    function closeAddItemModal() {
+      document.getElementById('addItemModal').classList.add('hidden');
+    }
+    function saveNewItem() {
+      let name = document.getElementById('addName').value;
+      let sku = document.getElementById('addSKU').value;
+      let cat = document.getElementById('addCat').value;
+      let stock = parseInt(document.getElementById('addStock').value);
+      let price = document.getElementById('addPrice').value;
+
+      if (name && sku && price) {
+        let status = stock <= 5 ? 'Low Stock' : 'In Stock';
+        window.inventoryRows.unshift([name, sku, cat, stock, price, 'Fast-Moving', status]);
+        toast('New Item Added Successfully!');
+        closeAddItemModal();
+        renderInventory();
+      } else {
+        toast('Please fill name, SKU, and price.');
+      }
+    }
+
+    function renderAnalytics() {
+      document.getElementById('page-analytics').innerHTML = `
+        <div class="top-line"><div class="title"><h1>After-Sales & Analytics</h1><p>Warranty tracking & revenue intelligence</p></div><button class="btn" onclick="toast('Analytics synced')">${icon('refresh')} Sync Data</button></div>
+        <div class="alert-banner"><div>${icon('bell')} <b>3 warranties expiring within 7 days</b><br><span>Automatic WhatsApp reminders are queued for H-7 trigger</span></div><button class="btn blue-btn" style="background:#d97706;border-color:#d97706" onclick="toast('Warranty reminders queued to WhatsApp')">Send Reminders</button></div>
+        <div class="analytics-grid">
+          <div class="card">
+            <div class="card-head"><h3 class="card-title">🛡 Warranty Countdown</h3><div><span class="green">●</span> &gt;30 days &nbsp; <span class="orange">●</span> ≤30 days &nbsp; <span class="red">●</span> ≤7 days</div></div>
+            <table class="table warranty-table"><thead><tr><th>Ticket</th><th>Customer & Device</th><th>Serial No.</th><th>Warranty Status</th><th>Action</th></tr></thead><tbody>${[['TSC-071', 'Budi Santoso', 'Laptop ASUS X441MA', 'SN20240101-A1', '22d left', 'orange', ''], ['TSC-068', 'Siti Rahma', 'iPhone 14 Pro', 'IMEI-351234567890', '5d left', 'red', 'green-row'], ['TSC-060', 'Ahmad Fajar', 'Dell XPS 15', 'SN20231201-B7', '7d left', 'red', 'green-row'], ['TSC-055', 'Dewi Lestari', 'Samsung S23', 'IMEI-861234567891', '2d left', 'red', 'green-row'], ['TSC-050', 'Rizal Pratama', 'MacBook Air M2', 'SN20231120-C3', '45d left', 'green', '']].map(r => `<tr class="${r[6]}"><td class="blue">${r[0]}</td><td><b>${r[1]}</b><br><span class="muted">${r[2]}</span></td><td><span class="sku">${r[3]}</span></td><td><span class="muted">10 Jan 2024 &nbsp; 10 Jul 2024</span><br><div class="progress"><span style="width:${r[4].startsWith('2') ? 25 : r[4].startsWith('4') ? 45 : 5}%;background:${r[5] === 'green' ? '#10b981' : r[5] === 'orange' ? '#f59e0b' : '#ef4444'}"></span></div><b class="${r[5]}">${r[4]}</b>${r[6] ? '<br><span class="green">♧ H-7 WhatsApp Reminder Queued</span>' : ''}</td><td><button class="pill" onclick="toast('Opening WhatsApp contact')">Contact</button></td></tr>`).join('')}</tbody></table>
+          </div>
+          <div class="card chart">
+            <h3>📉 Lost Opportunity Tracker</h3>
+            <p class="muted">Primary rejection reasons <b class="red" style="float:right">-Rp 25.8M</b><br>Last 30 days · 47 lost opportunities</p>
+            <div class="bars">${[['Price too high', 48, '#ef4444'], ['Out of stock', 26, '#f59e0b'], ['Long wait time', 14, '#3b82f6'], ['No guarantee', 8, '#638ee8'], ['Chose competitor', 4, '#7aa5ef']].map(b => `<div class="bar-row"><span>${b[0]}</span><div class="bar-track" title="${b[0]} ${b[1]}%"><div class="bar-fill" style="width:${b[1]}%;background:${b[2]}"></div></div></div>`).join('')}</div>
+            <div style="display:grid; grid-template-columns: 1fr 1fr; gap:20px;">
+               ${[['Price too high', '48%', 'Rp 12.4M', '#ef4444'], ['Out of stock', '26%', 'Rp 6.7M', '#f59e0b'], ['Long wait time', '14%', 'Rp 3.6M', '#3b82f6'], ['No guarantee', '8%', 'Rp 2.1M', '#638ee8']].map(i => `<div class="loss-item" style="margin: 8px 0;"><span><i class="loss-dot" style="background:${i[3]}"></i>${i[0]}</span><b style="text-align:right;">${i[1]}<br><span class="muted">${i[2]}</span></b></div>`).join('')}
+            </div>
+            <div class="action-note">ⓘ Action needed: Review pricing strategy — 48% loss rate due to price. Consider loyalty discounts.</div>
+          </div>
+        </div>`
+    }
+
+    function renderNotifications() {
+      document.getElementById('page-notifications').innerHTML = `
+        <div class="top-line">
+          <div class="title">
+            <h1>Notifications & WhatsApp</h1>
+            <p>System alerts & outbound messaging center</p>
+          </div>
+          <button class="btn" onclick="toast('All notifications marked as read')">✓ Mark All Read (3)</button>
+        </div>
+        <div class="notif-grid">
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title">${icon('bell')} System Notifications</h3>
+              <span class="pill red">3 new</span>
+            </div>
+            <div class="notif-list">
+              ${[['low', '⚠', '[Low Stock Alert]', 'DDR4 RAM 8GB Generic under 5 units — 3 remaining. Reorder recommended.', '2 mins ago'], ['client', '♙', '[Client Activity]', 'Ticket #TSC-092 — Customer Budi Santoso approved repair cost: Rp 1.850.000', '15 mins ago'], ['low', '⚠', '[Low Stock Alert]', 'Thermal Paste Arctic MX-4 critically low — 2 remaining.', '32 mins ago'], ['', '✓', '[Ticket Closed]', 'Ticket #TSC-089 Dewi Lestari — Samsung S23 repair completed & picked up.', '1h ago'], ['', '♙', '[Client Activity]', 'Ticket #TSC-091 Siti Rahma — Status updated to In Repair.', '1h 30m ago'], ['', '♧', '[System]', 'Daily backup completed. 24 orders processed, 11 completed, Rp 4.2M revenue today.', '2h ago'], ['', '♧', '[Warranty Reminder]', 'H-7 automatic reminder queued for 2 customers — Siti Rahma (iPhone 14), Dewi Lestari (S23).', '3h ago'], ['', '♧', '[System]', 'Daily backup completed. 14 orders processed, 15 completed, Rp 4.5M revenue today.', '2h ago'], ['', '♧', '[Warranty Reminder]', 'H-7 automatic reminder queued for 2 customers — Ahmad Fajar (iPhone 14), Dewantara (S23).', '3h ago']].map(n => `<div class="notif-item ${n[0]}"><div class="notif-icon ${n[0] === 'low' ? 'red' : n[0] === 'client' ? 'blue' : ''}">${n[1]}</div><div><h4>${n[2]}</h4><p>${n[3]}</p></div><span class="muted">${n[4]}</span>${n[0] ? '<span class="blue-dot"></span>' : ''}</div>`).join('')}
+            </div>
+          </div>
+          <div>
+            <div class="card">
+              <div class="technical-log">
+                <div class="section-label">Message Templates</div>
+                ${msgTemplates.map((t, i) => `
+                  <div class="template ${i === activeTemplateIdx ? 'active' : ''}" onclick="selectTemplate(${i})">
+                    ${icon('msg')}
+                    <div style="text-align:left; flex: 1;">
+                      <b>${t.title}</b><br><span class="muted">${t.short}</span>
+                    </div>
+                    <button class="pill" onclick="event.stopPropagation(); openEditModal(${i})">Edit</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <div class="phone">
+              <div class="phone-screen">
+                <div class="phone-top">
+                  <div class="phone-time">09:51</div>
+                  <div class="wa-head">
+                    <div class="wa-avatar">TS</div>
+                    <div><b>TechServeCon</b><br><small>online</small></div>
+                  </div>
+                </div>
+                <div class="bubble" id="phoneBubble">
+                  <small>TEMPLATE MSG</small><br><br>${msgTemplates[activeTemplateIdx].full}
+                </div>
+                <div class="phone-input">Type a message...</div>
+                <button class="wa-send" onclick="toast('WhatsApp message sent')">☘</button>
+              </div>
+            </div>
+          </div>
+        </div>`;
+    }
+
+    function renderCustomerForm() {
+      document.getElementById('page-customer-form').innerHTML = `
+      <div class="top-line">
+        <div class="title">
+          <h1>Service Request Form</h1>
+          <p>Submit a repair request for your phone, tablet, or laptop via the customer portal</p>
+        </div>
+        <button class="btn" onclick="showPage('dashboard')">Back to Dashboard</button>
+      </div>
+      <div class="card customer-form-card">
+        <div class="card-head">
+          <div><h3 class="card-title">Customer Intake Form</h3><div class="card-sub">Register new service order</div></div>
+          <span class="pill">NEW ORDER</span>
+        </div>
+        <div class="form-body">
+          <div class="form-grid">
+            <div><label class="label">Customer Name</label><input class="input" value="Budi Santoso"></div>
+            <div><label class="label">WhatsApp Number</label><input class="input" value="+62 812 3456 7890"></div>
+            <div class="span2"><label class="label">Unit Type</label><select class="input white"><option>Select unit type...</option><option>Phone</option><option>Tablet</option><option>Laptop</option></select></div>
+            <div><label class="label">Brand</label><input class="input" placeholder="e.g. ASUS, Apple, Dell"></div>
+            <div><label class="label">Model</label><input class="input" placeholder="e.g. X441MA, iPhone 14"></div>
+            <div class="span2"><label class="label">Serial Number / IMEI</label><input class="input" placeholder="Enter serial number or IMEI"></div>
+            <div class="span2"><label class="label">Problem Description</label><textarea class="input white textarea" placeholder="Describe the issue in detail..."></textarea></div>
+            <div class="span2">
+              <div class="queue-info-box">
+                <span>Current Queue Status</span>
+                <span class="pill" style="background:#fff; color:#166534; border:1px solid #bbf7d0;">3 ahead of you</span>
+              </div>
+              <div class="info-box tooltip-wrap">
+                <span>ⓘ &nbsp; Estimated Completion</span>
+                <b>3-5 Business Days</b>
+                <div class="tooltip-text">Estimation applies to the Diagnosis process only and does not include queue waiting time.</div>
+              </div>
+            </div>
+            <div class="span2"><button class="btn-primary" onclick="toast('Service request created and confirmation sent via WhatsApp')">Submit Request & Send WA Confirmation</button></div>
+          </div>
+        </div>
+      </div>`;
+    }
+
+    // CUSTOMER HISTORY (LIST & DETAIL)
+    function renderCustomerHistory(orderId = null) {
+      const container = document.getElementById('page-customer-history');
+
+      if (!orderId) {
+        container.innerHTML = `
+          <div class="top-line">
+            <div class="title">
+              <h1>Order History</h1>
+              <p>Monitor the summary and detailed status of your device services</p>
+            </div>
+            <button class="btn blue-btn" onclick="showPage('customer-form')">${icon('plus')} New Request</button>
+          </div>
+
+          <div class="summary-bar">
+            <div class="card stat" style="flex-direction: column; text-align: center; justify-content: center; padding: 12px; height: auto; min-height: 86px;">
+              <div class="stat-val" style="font-size: 22px;">1</div>
+              <div class="stat-label" style="margin-top: 4px; font-size: 11px;">Booking</div>
+            </div>
+            <div class="card stat" style="flex-direction: column; text-align: center; justify-content: center; padding: 12px; height: auto; min-height: 86px;">
+              <div class="stat-val" style="font-size: 22px; color: var(--orange);">1</div>
+              <div class="stat-label" style="margin-top: 4px; font-size: 11px;">Diagnose</div>
+            </div>
+            <div class="card stat" style="flex-direction: column; text-align: center; justify-content: center; padding: 12px; height: auto; min-height: 86px;">
+              <div class="stat-val" style="font-size: 22px; color: var(--blue);">1</div>
+              <div class="stat-label" style="margin-top: 4px; font-size: 11px;">Service</div>
+            </div>
+            <div class="card stat" style="flex-direction: column; text-align: center; justify-content: center; padding: 12px; height: auto; min-height: 86px;">
+              <div class="stat-val" style="font-size: 22px; color: var(--green);">1</div>
+              <div class="stat-label" style="margin-top: 4px; font-size: 11px;">Warranty Period</div>
+            </div>
+            <div class="card stat" style="flex-direction: column; text-align: center; justify-content: center; padding: 12px; height: auto; min-height: 86px;">
+              <div class="stat-val" style="font-size: 22px; color: var(--muted);">3</div>
+              <div class="stat-label" style="margin-top: 4px; font-size: 11px;">Completed/Failed</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h3 class="card-title">Order List</h3>
+              <span class="pill">7 orders</span>
+            </div>
+            <div class="order-row">
+              <div><b class="blue">TSC-099</b><br><b>Tablet Note 10</b><br><span class="muted">22 Jun 2026</span></div>
+              <span class="pill red-berry">Cancelled - Missed Drop-off</span>
+              <button class="pill" onclick="renderCustomerHistory('TSC-099')">View Details</button>
+            </div>
+            <div class="order-row">
+              <div><b class="blue">TSC-098</b><br><b>iPad Pro 11</b><br><span class="muted">17 Jun 2026</span></div>
+              <span class="pill purple">Completed - Diagnose Only</span>
+              <button class="pill" onclick="renderCustomerHistory('TSC-098')">View Details</button>
+            </div>
+            <div class="order-row">
+              <div><b class="blue">TSC-097</b><br><b>Galaxy Watch 5</b><br><span class="muted">19 May 2026</span></div>
+              <span class="pill cyan">Completed</span>
+              <button class="pill" onclick="renderCustomerHistory('TSC-097')">View Details</button>
+            </div>
+            <div class="order-row">
+              <div><b class="blue">TSC-096</b><br><b>Galaxy Tab S7</b><br><span class="muted">15 Jun 2026</span></div>
+              <span class="pill green">Warranty Period</span>
+              <button class="pill" onclick="renderCustomerHistory('TSC-096')">View Details</button>
+            </div>
+            <div class="order-row">
+              <div><b class="blue">TSC-095</b><br><b>Samsung Galaxy S23</b><br><span class="muted">18 Jun 2026</span></div>
+              <span class="pill gray">Booking</span>
+              <button class="pill" onclick="renderCustomerHistory('TSC-095')">View Details</button>
+            </div>
+            <div class="order-row">
+              <div><b class="blue">TSC-092</b><br><b>Laptop ASUS X441MA</b><br><span class="muted">15 Jun 2026</span></div>
+              <span class="pill orange">Diagnose</span>
+              <button class="pill" onclick="renderCustomerHistory('TSC-092')">View Details</button>
+            </div>
+            <div class="order-row">
+              <div><b class="blue">TSC-090</b><br><b>Dell XPS 15 9510</b><br><span class="muted">10 Jun 2026</span></div>
+              <span class="pill green">Ready for Pickup</span>
+              <button class="pill" onclick="renderCustomerHistory('TSC-090')">View Details</button>
+            </div>
+          </div>
+        `;
+      } else {
+        let detailHtml = '';
+
+        if (orderId === 'TSC-099') {
+          detailHtml = `
+            <div class="card" style="margin-bottom: 24px;">
+              <div class="card-head">
+                <div><h3 class="card-title">TSC-099 <span class="pill red-berry" style="margin-left: 8px;">Cancelled - Missed Drop-off</span></h3><div class="card-sub">Tablet Note 10</div></div>
+              </div>
+              <div style="padding: 24px;">
+                <div class="customer-stage-line" style="margin-bottom: 10px;">
+                  <div class="customer-stage-fill" style="width: 0%; background: var(--red-berry);"></div>
+                  <div class="customer-step done"><div class="customer-dot" style="background:#ffe4e6; border-color:var(--red-berry); color:var(--red-berry);">✗</div><span style="color: var(--red-berry);">Booking<br>Failed</span></div>
+                  <div class="customer-step"><div class="customer-dot">2</div><span>Diagnose</span></div>
+                  <div class="customer-step"><div class="customer-dot">3</div><span>Service</span></div>
+                  <div class="customer-step"><div class="customer-dot">4</div><span>Done</span></div>
+                </div>
+                <div class="status-alert" style="background: #fff1f2; border-color: #fda4af; color: #9f1239;">
+                  <div>
+                    <b>Failed to Drop-off Device</b><br>
+                    <span style="font-weight: normal; font-size: 13px;">You have exceeded the maximum 7-day drop-off limit. This order is automatically cancelled.</span>
+                  </div>
+                  <div><span class="pill red-berry">Cancelled</span></div>
+                </div>
+              </div>
+            </div>`;
+        } else if (orderId === 'TSC-098') {
+          detailHtml = `
+            <div class="card" style="margin-bottom: 24px;">
+              <div class="card-head">
+                <div><h3 class="card-title">TSC-098 <span class="pill purple" style="margin-left: 8px;">Completed - Diagnose Only</span></h3><div class="card-sub">Tablet iPad Pro 11</div></div>
+              </div>
+              <div style="padding: 24px;">
+                <div class="customer-stage-line" style="margin-bottom: 10px;">
+                  <div class="customer-stage-fill" style="width: 75%; background: var(--purple-text);"></div>
+                  <div class="customer-step done"><div class="customer-dot" style="border-color:var(--purple-text); background:var(--purple-text); color:#fff;">✓</div><span style="color:var(--purple-text);">Booking</span></div>
+                  <div class="customer-step done"><div class="customer-dot" style="border-color:var(--purple-text); background:var(--purple-text); color:#fff;">✓</div><span style="color:var(--purple-text);">Diagnose</span></div>
+                  <div class="customer-step"><div class="customer-dot" style="background:#f1f5f9; border-color:#cbd5e1; color:#94a3b8;">-</div><span class="muted">Skipped</span></div>
+                  <div class="customer-step done"><div class="customer-dot" style="background: var(--purple-text); border-color: var(--purple-text); color: #fff;">✓</div><span style="color: var(--purple-text);">Done</span></div>
+                </div>
+                <div class="status-alert" style="background: #f8fafc; border-color: #e2e8f0; color: #475569;">
+                  <div>
+                    <b>Diagnosis Only - Service Not Proceeded</b><br>
+                    <span style="font-weight: normal; font-size: 13px;">Customer declined repair after diagnosis. Unit returned.</span>
+                  </div>
+                  <div><span class="pill gray">Returned</span></div>
+                </div>
+                <div class="receipt-box">
+                   <div style="text-align: center; margin-bottom: 16px; font-weight: 800; color: #0f172a; letter-spacing: 1px;">OFFICIAL RECEIPT</div>
+                   <div class="receipt-row"><span>Diagnosis Fee</span><span>Rp 50.000</span></div>
+                   <div class="receipt-row"><span>Parts & Labor</span><span>-</span></div>
+                   <div class="receipt-row total"><span>Total Paid</span><span>Rp 50.000</span></div>
+                </div>
+              </div>
+            </div>`;
+        } else if (orderId === 'TSC-092') {
+          detailHtml = `
+            <div class="card" style="margin-bottom: 24px;">
+              <div class="card-head">
+                <div><h3 class="card-title">TSC-092 <span class="pill orange" style="margin-left: 8px;">Diagnose</span></h3><div class="card-sub">Laptop ASUS X441MA</div></div>
+              </div>
+              <div style="padding: 24px;">
+                <div class="customer-stage-line">
+                  <div class="customer-stage-fill" style="width: 25%;"></div>
+                  <div class="customer-step done"><div class="customer-dot">✓</div><span>Booking</span></div>
+                  <div class="customer-step done"><div class="customer-dot" style="border-color: #2563eb; background: #eef4ff; color: #2563eb;">2</div><span style="color: #075fec;">Diagnose</span></div>
+                  <div class="customer-step"><div class="customer-dot">3</div><span>Service</span></div>
+                  <div class="customer-step"><div class="customer-dot">4</div><span>Done</span></div>
+                </div>
+                <div class="status-alert warning">
+                  <div>
+                    <b>Diagnosis Completed - Awaiting Approval</b><br>
+                    <span style="font-weight: normal; font-size: 13px; color: #92400e;">Please review the diagnosis result and approve within 1x24 hours.</span>
+                  </div>
+                  <div><span class="pill" style="background: #fff; border: 1px solid #fde68a; color: #b45309;">⏳ 23h 45m left</span></div>
+                </div>
+                <div class="receipt-box">
+                   <div style="text-align: center; margin-bottom: 16px; font-weight: 800; color: #0f172a; letter-spacing: 1px;">DIAGNOSIS RESULT & ESTIMATION</div>
+                   <div class="receipt-row"><span>Diagnosis Fee</span><span>Rp 50.000</span></div>
+                   <div class="receipt-row"><span>LCD Replacement Panel</span><span>Rp 1.500.000</span></div>
+                   <div class="receipt-row"><span>Labor Cost</span><span>Rp 300.000</span></div>
+                   <div class="receipt-row total"><span>Total Estimated Cost</span><span>Rp 1.850.000</span></div>
+                   <div class="receipt-disclaimer">
+                     <b>⚠️ Part Availability Notice:</b> Spare part is currently limited. Estimated arrival: 2-3 Days.<br>
+                     <i>*Arrival estimate may change at any time subject to supplier availability. Estimated repair time after parts arrive: 1-2 Days.</i>
+                   </div>
+                </div>
+                <div style="display: flex; gap: 14px; margin-top: 20px;">
+                   <button class="btn blue-btn" style="flex: 1;" onclick="toast('Repair Approved! Status changed to Service.')">Approve & Continue Service</button>
+                   <button class="btn" style="flex: 1; color: #ef4444; border-color: #fecaca; background: #fff1f1;" onclick="toast('Repair Rejected. Status changed to Waiting Pickup.')">Reject & Cancel (Pay Diagnosis Only)</button>
+                </div>
+              </div>
+            </div>`;
+        } else if (orderId === 'TSC-090') {
+          detailHtml = `
+            <div class="card" style="margin-bottom: 24px;">
+              <div class="card-head">
+                <div><h3 class="card-title">TSC-090 <span class="pill green" style="margin-left: 8px;">Ready for Pickup</span></h3><div class="card-sub">Dell XPS 15 9510</div></div>
+              </div>
+              <div style="padding: 24px;">
+                <div class="customer-stage-line">
+                  <div class="customer-stage-fill" style="width: 75%;"></div>
+                  <div class="customer-step done"><div class="customer-dot">✓</div><span>Booking</span></div>
+                  <div class="customer-step done"><div class="customer-dot">✓</div><span>Diagnose</span></div>
+                  <div class="customer-step done"><div class="customer-dot">✓</div><span>Service</span></div>
+                  <div class="customer-step done"><div class="customer-dot" style="border-color: #2563eb; background: #eef4ff; color: #2563eb;">4</div><span style="color: #075fec;">Done</span></div>
+                </div>
+                <div class="status-alert success">
+                  <div>
+                    <b>Ready for Pickup</b><br>
+                    <span style="font-weight: normal; font-size: 13px;">Your device is fixed and ready for pickup at our store.</span>
+                  </div>
+                  <div><span class="pill green">Available</span></div>
+                </div>
+              </div>
+            </div>`;
+        } else if (orderId === 'TSC-071' || orderId === 'TSC-096') {
+          detailHtml = `
+            <div class="card" style="margin-bottom: 24px;">
+              <div class="card-head">
+                <div><h3 class="card-title">${orderId} <span class="pill green" style="margin-left: 8px;">Warranty Period</span></h3><div class="card-sub">Device Model Info</div></div>
+              </div>
+              <div style="padding: 24px;">
+                <div class="customer-stage-line" style="margin-bottom: 10px;">
+                  <div class="customer-stage-fill" style="width: 75%;"></div>
+                  <div class="customer-step done"><div class="customer-dot">✓</div><span>Booking</span></div>
+                  <div class="customer-step done"><div class="customer-dot">✓</div><span>Diagnose</span></div>
+                  <div class="customer-step done"><div class="customer-dot">✓</div><span>Service</span></div>
+                  <div class="customer-step done"><div class="customer-dot">✓</div><span style="color: #075fec;">Done</span></div>
+                </div>
+                <div class="status-alert success">
+                  <div>
+                    <b>Active Warranty</b><br>
+                    <span style="font-weight: normal; font-size: 13px; color: #064e3b;">Unit has been picked up. Warranty is active.</span>
+                  </div>
+                  <div><span class="pill" style="background: #fff; border: 1px solid #a7f3d0; color: #059669;">🛡 14 Days Left</span></div>
+                </div>
+                <div class="receipt-box">
+                   <div style="text-align: center; margin-bottom: 16px; font-weight: 800; color: #0f172a; letter-spacing: 1px;">OFFICIAL RECEIPT</div>
+                   <div class="receipt-row"><span>Diagnosis Fee</span><span>Rp 50.000 (Waived)</span></div>
+                   <div class="receipt-row"><span>Parts & Replacement</span><span>Rp 850.000</span></div>
+                   <div class="receipt-row"><span>Labor Cost</span><span>Rp 200.000</span></div>
+                   <div class="receipt-row total"><span>Total Paid</span><span>Rp 1.050.000</span></div>
+                </div>
+              </div>
+            </div>`;
+        } else if (orderId === 'TSC-095') {
+          detailHtml = `
+            <div class="card" style="margin-bottom: 24px;">
+              <div class="card-head">
+                <div><h3 class="card-title">TSC-095 <span class="pill gray" style="margin-left: 8px;">Booking</span></h3><div class="card-sub">Samsung Galaxy S23</div></div>
+              </div>
+              <div style="padding: 24px;">
+                <div class="customer-stage-line">
+                  <div class="customer-stage-fill" style="width: 0%;"></div>
+                  <div class="customer-step done"><div class="customer-dot" style="border-color: #2563eb; background: #eef4ff; color: #2563eb;">1</div><span style="color: #075fec;">Booking</span></div>
+                  <div class="customer-step"><div class="customer-dot">2</div><span>Diagnose</span></div>
+                  <div class="customer-step"><div class="customer-dot">3</div><span>Service</span></div>
+                  <div class="customer-step"><div class="customer-dot">4</div><span>Done</span></div>
+                </div>
+                <div class="status-alert">
+                  <div>
+                    <b>Awaiting Device Drop-off</b><br>
+                    <span style="font-weight: normal; font-size: 13px;">Please hand over your unit to the store to begin diagnosis.</span>
+                  </div>
+                  <div><span class="pill" style="background: #fff; border: 1px solid #bfdbfe; color: #1e3a8a;">⏳ Max Drop-off in 6d 22h</span></div>
+                </div>
+              </div>
+            </div>`;
+        } else if (orderId === 'TSC-050' || orderId === 'TSC-097') {
+          detailHtml = `
+            <div class="card" style="margin-bottom: 24px;">
+              <div class="card-head">
+                <div><h3 class="card-title">${orderId} <span class="pill cyan" style="margin-left: 8px;">Completed</span></h3><div class="card-sub">Device Model Info</div></div>
+              </div>
+              <div style="padding: 24px;">
+                <div class="customer-stage-line" style="margin-bottom: 10px;">
+                  <div class="customer-stage-fill" style="width: 75%; background: var(--cyan);"></div>
+                  <div class="customer-step done"><div class="customer-dot" style="border-color:var(--cyan); background:var(--cyan); color:#fff;">✓</div><span style="color:var(--cyan);">Booking</span></div>
+                  <div class="customer-step done"><div class="customer-dot" style="border-color:var(--cyan); background:var(--cyan); color:#fff;">✓</div><span style="color:var(--cyan);">Diagnose</span></div>
+                  <div class="customer-step done"><div class="customer-dot" style="border-color:var(--cyan); background:var(--cyan); color:#fff;">✓</div><span style="color:var(--cyan);">Service</span></div>
+                  <div class="customer-step done"><div class="customer-dot" style="background: var(--cyan); border-color: var(--cyan); color: #fff;">✓</div><span style="color: var(--cyan);">Done</span></div>
+                </div>
+                <div class="status-alert" style="background: #ecfeff; border-color: #a5f3fc; color: #164e63;">
+                  <div>
+                    <b>Warranty Expired / Completed</b><br>
+                    <span style="font-weight: normal; font-size: 13px;">The warranty period for this service has expired. Thank you for using our services.</span>
+                  </div>
+                  <div><span class="pill cyan">0 Days Left</span></div>
+                </div>
+                <div class="receipt-box">
+                   <div style="text-align: center; margin-bottom: 16px; font-weight: 800; color: #0f172a; letter-spacing: 1px;">OFFICIAL RECEIPT</div>
+                   <div class="receipt-row"><span>Diagnosis Fee</span><span>Rp 50.000 (Waived)</span></div>
+                   <div class="receipt-row"><span>Logic Board Repair</span><span>Rp 1.000.000</span></div>
+                   <div class="receipt-row"><span>Labor Cost</span><span>Rp 200.000</span></div>
+                   <div class="receipt-row total"><span>Total Paid</span><span>Rp 1.250.000</span></div>
+                </div>
+              </div>
+            </div>`;
+        }
+
+        container.innerHTML = `
+          <div class="top-line">
+            <div class="title">
+              <h1>Order Detail</h1>
+              <p>Transaction ID: ${orderId}</p>
+            </div>
+            <button class="btn" onclick="renderCustomerHistory(null)">← Back to History</button>
+          </div>
+          ${detailHtml}
+        `;
+      }
+    }
+
+    function renderCustomerMembership() { document.getElementById('page-customer-membership').innerHTML = `<div class="top-line"><div class="title"><h1>Membership</h1><p>Customer member status and benefits</p></div></div><div class="customer-grid"><div class="member-card"><h2 style="margin-top:0">Gold Member</h2><p class="muted">Valid until 10 Jun 2025</p><div class="progress-big"><span style="width:82%"></span></div><b>820 / 1000 points towards Platinum</b></div><div class="card"><div class="card-head"><h3 class="card-title">Active Benefits</h3></div><div class="customer-card-list"><div class="mini-card"><h4>Priority Queue</h4><p class="muted">Priority in the service queue.</p></div><div class="mini-card"><h4>10% Service Discount</h4><p class="muted">Discounts on selected repair services.</p></div><div class="mini-card"><h4>Bonus Points</h4><p class="muted">Earn extra points on every transaction.</p></div></div></div></div>` }
+
+    function renderCustomerPoints() {
+      document.getElementById('page-customer-points').innerHTML = `
+      <div class="top-line">
+         <div class="title"><h1>Customer Points</h1><p>Collect points from every service transaction</p></div>
+      </div>
+      <div class="info-box" style="height:auto; padding:16px 20px; margin-bottom: 24px; flex-direction:column; align-items:flex-start; gap:8px;">
+         <div style="font-weight: 800; font-size: 15px; color:#0f172a;">ⓘ Point Redemption Info</div>
+         <div style="font-size: 13.5px; color: #475569; font-weight: 500; line-height: 1.5;">Point redemption for discounts or vouchers is processed directly by the admin during device pickup and payment at the store. 1000 points are equal to a Rp 50.000 voucher.</div>
+      </div>
+      <div class="stats customer-stats">
+        <div class="card stat"><div><div class="stat-label">Available Points</div><div class="stat-val">820</div><div class="muted">Ready to use</div></div><div class="stat-icon green-soft">★</div></div>
+        <div class="card stat"><div><div class="stat-label">Earned This Month</div><div class="stat-val">120</div><div class="muted">From last service</div></div><div class="stat-icon blue-soft">${icon('trend')}</div></div>
+        <div class="card stat"><div><div class="stat-label">Next Reward</div><div class="stat-val">1000</div><div class="muted">Voucher Rp 50.000</div></div><div class="stat-icon purple-soft">✓</div></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3 class="card-title">Point History</h3></div>
+        ${[['+120', 'Service TSC-092', '10 Jun 2026'], ['+80', 'Service TSC-071', '10 Jan 2026'], ['-1000', 'Redeem Voucher 50K', '05 Jan 2026']].map(p => `<div class="point-card"><div><b>${p[1]}</b><br><span class="muted">${p[2]}</span></div><b class="${p[0].startsWith('+') ? 'green' : 'red'}">${p[0]} pts</b></div>`).join('')}
+      </div>`
+    }
+
+    function todayEnglishDate() {
+      const d = new Date();
+      return d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+    }
+
+    let activeTemplateIdx = 0;
+    const msgTemplates = [
+      {
+        title: 'Status Update',
+        short: 'Hello [Name], your device [Type] has been Received &...',
+        full: 'Hello <b>*Budi Santoso*</b>, your device <b>*Laptop ASUS X441MA*</b> has been <b>*Received & Diagnosed*</b> 🔧<br><br>Ticket: TSC-092<br>Date in: 10 Jun 2026<br>Estimated Completion: 3-5 Business Days<br><br>We will inform you of further updates via WhatsApp.<br><br>— _TechServeCon Service Team_'
+      },
+      {
+        title: 'Warranty H-7',
+        short: 'Reminder: Your device warranty will expire in 7 days...',
+        full: 'Hello <b>*Budi Santoso*</b>, this is a reminder from TechServeCon. ⏳<br><br>The service warranty for your <b>*Laptop ASUS X441MA*</b> (Ticket: TSC-092) will expire in <b>7 days</b>.<br><br>If there are any issues, please bring your device back before the warranty expires.<br><br>— _TechServeCon Service Team_'
+      },
+      {
+        title: 'Maintenance Alert',
+        short: 'It\'s time for regular thermal paste replacement for...',
+        full: 'Hello <b>*Budi Santoso*</b>! 💻✨<br><br>It\'s time for regular maintenance on your <b>*Laptop ASUS X441MA*</b>.<br><br>Get a special 10% discount for dust cleaning and thermal paste replacement this month.<br><br>Reply to this message to book your service schedule!<br><br>— _TechServeCon Service Team_'
+      }
+    ];
+
+    function selectTemplate(idx) {
+      activeTemplateIdx = idx;
+      document.querySelectorAll('.template').forEach((el, i) => {
+        el.classList.toggle('active', i === idx);
+      });
+      document.getElementById('phoneBubble').innerHTML = `<small>TEMPLATE MSG</small><br><br>${msgTemplates[idx].full}`;
+    }
+
+    let editingTemplateIdx = null;
+
+    function openEditModal(idx) {
+      editingTemplateIdx = idx;
+      const template = msgTemplates[idx];
+      document.getElementById('modalTemplateName').value = template.title;
+      document.getElementById('modalTemplateMsg').value = template.full.replaceAll('<br>', '\n');
+      document.getElementById('editModal').classList.remove('hidden');
+    }
+
+    function closeModal() {
+      document.getElementById('editModal').classList.add('hidden');
+      editingTemplateIdx = null;
+    }
+
+    function openMemberModal(name, email, phone, points) {
+      document.getElementById('modalName').textContent = 'Detail: ' + name;
+      document.getElementById('modalEmail').textContent = email;
+      document.getElementById('modalPhone').textContent = phone;
+      document.getElementById('modalPoints').textContent = points + ' pts';
+      document.getElementById('memberModal').classList.remove('hidden');
+    }
+
+    function closeMemberModal() {
+      document.getElementById('memberModal').classList.add('hidden');
+    }
+
+    function saveTemplate() {
+      if (editingTemplateIdx !== null) {
+        const newMsg = document.getElementById('modalTemplateMsg').value;
+        msgTemplates[editingTemplateIdx].full = newMsg.replaceAll('\n', '<br>');
+        let cleanShortText = newMsg.replace(/<\/?[^>]+(>|$)/g, "").substring(0, 55);
+        msgTemplates[editingTemplateIdx].short = cleanShortText + '...';
+        toast('Template successfully updated!');
+        closeModal();
+        renderNotifications();
+      }
+    }
+
+    renderDashboard(); renderInventory(); renderAnalytics(); renderNotifications(); renderTech();
+  </script>
+</body>
+
+</html>
